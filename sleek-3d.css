@@ -1,0 +1,13 @@
+/* Sleek 3D layer: rings, tilt shine, floating depth. Transform and opacity only. */
+.ring3d{position:absolute;border-radius:50%;border:1.5px solid currentColor;opacity:.35;transform:rotateX(62deg);animation:ringSpin 14s linear infinite;pointer-events:none}
+.ring3d.r2{animation-duration:22s;animation-direction:reverse;opacity:.22}
+.ring3d.r3{animation-duration:30s;opacity:.14}
+@keyframes ringSpin{from{transform:rotateX(62deg) rotateZ(0deg)}to{transform:rotateX(62deg) rotateZ(360deg)}}
+[data-tilt]{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1);position:relative}
+[data-tilt]::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.18),transparent 55%);opacity:0;transition:opacity .3s;pointer-events:none}
+[data-tilt]:hover::after{opacity:1}
+.depth-1{transform:translateZ(13px)}.depth-2{transform:translateZ(22px)}
+.floaty{animation:floaty 5s ease-in-out infinite}
+.floaty.d1{animation-delay:-1.6s}.floaty.d2{animation-delay:-3.1s}
+@keyframes floaty{0%,100%{transform:translateY(0) translateZ(16px)}50%{transform:translateY(-9px) translateZ(16px)}}
+@media (prefers-reduced-motion:reduce){.ring3d,.floaty{animation:none}[data-tilt]{transition:none}}

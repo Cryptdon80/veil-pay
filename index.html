@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" data-mechanism="spectral">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VeilPay. Prove the invoice was paid. Keep the deal private.</title>
+<meta name="description" content="Private invoice payment proof with selective disclosure. A local simulator for the BNB Chain Privacy Hackathon confidential finance track. No chain claim.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="sleek-3d.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 6l12 20L28 6h-6l-6 10L10 6z' fill='%23f0b90b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="nav-variety.css">
+<link rel="stylesheet" href="web3.css">
+<link rel="stylesheet" href="mechanism.css">
+<link rel="stylesheet" href="crypto-dash.css"><link rel="stylesheet" href="chainlink.css"><link rel="stylesheet" href="audit-fix.css"></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-eyeoff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c5 0 8.5 4.5 10 7a13.6 13.6 0 0 1-3.3 3.7M6.6 6.9C4 8.3 2.7 10.4 2 12c1.5 2.5 5 7 10 7 1.5 0 2.9-.4 4.1-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6l6 6-6 6"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14M12 6l-5 0m5 0l5 0"/><path d="M7 6l-3 6a3.5 3.5 0 0 0 6 0zM17 6l-3 6a3.5 3.5 0 0 0 6 0z"/></symbol>
+</svg>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="VeilPay home">
+    <span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 5l12 21L28 5h-6.4L16 15.4 10.4 5z" fill="#f0b90b"/><path d="M4 5h6.4L16 15.4 13 21z" fill="#2dd4bf" opacity=".85"/></svg></span>
+    <span>Veil<b>Pay</b></span>
+  </a>
+  <button id="menuBtn" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+    <span></span><span></span><span></span>
+  </button>
+  <nav id="menu" class="menu" aria-label="Main">
+    <a href="#studio">Studio <span aria-hidden="true">&#8594;</span></a>
+    <a href="#audiences">Audiences <span aria-hidden="true">&#8594;</span></a>
+    <a href="#verify">Verify a packet <span aria-hidden="true">&#8594;</span></a>
+    <a href="#proof">Proof and limits <span aria-hidden="true">&#8594;</span></a>
+    <a href="#roadmap">Roadmap <span aria-hidden="true">&#8594;</span></a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy hero-in">
+      <p class="proof-pill"><span class="pulse-dot"></span> Simulator live in your browser. No chain transaction. No wallet needed.</p>
+      <h1>Prove the invoice was <mark>paid</mark>. Keep the deal <mark class="teal">private</mark>.</h1>
+      <p class="lede">Public chains turn every supplier payment into competitor research. VeilPay commits to an invoice first, then discloses only what each audience needs: the public sees a payment happened, a lender sees payment behaviour, an auditor sees the record. Amount, memo and tax ID stay behind the veil unless you lift it.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#studio">Try the studio <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn ghost" href="#proof">What is real here</a>
+      </div>
+      <div class="stat-row">
+        <div class="stat tilt-a"><strong>4</strong><span>audience presets, public to auditor</span></div>
+        <div class="stat tilt-b"><strong>9</strong><span>invoice fields, each weighted for leakage</span></div>
+        <div class="stat tilt-c"><strong>0</strong><span>chain claims made by this prototype</span></div>
+      </div>
+    </div>
+    <div class="hero-stage" aria-hidden="true">
+      <div class="ring3d" style="width:340px;height:340px;color:#f0b90b;top:8%;left:12%"></div>
+      <div class="ring3d r2" style="width:460px;height:460px;color:#2dd4bf;top:-4%;left:0"></div>
+      <div class="ring3d r3" style="width:240px;height:240px;color:#8b7cf6;top:22%;left:24%"></div>
+      <div class="veil-card" data-tilt>
+        <div class="vc-head depth-1"><span class="vc-id">INV-2041</span><span class="vc-paid"><svg><use href="#i-check"/></svg> Paid in full</span></div>
+        <div class="vc-row depth-1"><span>Payee</span><span class="blurred">Adaeze Components Ltd</span></div>
+        <div class="vc-row depth-1"><span>Exact amount</span><span class="blurred">4,850.00 USDT</span></div>
+        <div class="vc-row depth-1"><span>Amount band</span><b>2,500 to 5,000 USDT</b></div>
+        <div class="vc-row depth-1"><span>Paid on time</span><b>Yes, before due date</b></div>
+        <div class="vc-foot depth-2"><svg><use href="#i-lock"/></svg> commitment <code>vp_9f2c...a41d</code></div>
+      </div>
+      <div class="chip floaty" style="top:1%;right:2%"><svg><use href="#i-eyeoff"/></svg> Memo hidden</div>
+      <div class="chip floaty d1" style="bottom:14%;left:0"><svg><use href="#i-shield"/></svg> Tamper check passes</div>
+      <div class="chip floaty d2" style="bottom:2%;right:10%"><svg><use href="#i-scale"/></svg> Lender view, no book handed over</div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track"><span>Commit first</span><span>Disclose by audience</span><span>Prove the band, hide the amount</span><span>Auditor access stays bounded</span><span>Tampering fails closed</span></div>
+    <div class="marquee-track"><span>Commit first</span><span>Disclose by audience</span><span>Prove the band, hide the amount</span><span>Auditor access stays bounded</span><span>Tampering fails closed</span></div>
+  </div>
+
+  <section id="studio" class="section">
+    <div class="sec-head reveal">
+      <p class="kicker">The studio</p>
+      <h2>One invoice. Four veils.</h2>
+      <p>Edit the sample invoice, commit to it with a private salt, record a payment, then switch audiences and watch fields appear or disappear. Every number below is computed live by the tested core logic.</p>
+    </div>
+
+    <div class="studio-grid">
+      <form id="invoiceForm" class="panel reveal" autocomplete="off">
+        <div class="panel-head"><svg><use href="#i-file"/></svg><h3>Private invoice</h3></div>
+        <label>Sample invoice
+          <select id="sampleSel"></select>
+        </label>
+        <div class="two">
+          <label>Invoice ID<input id="f-invoiceId" required></label>
+          <label>Currency<input id="f-currency" required></label>
+        </div>
+        <div class="two">
+          <label>Payer<input id="f-payer" required></label>
+          <label>Payee<input id="f-payee" required></label>
+        </div>
+        <div class="two">
+          <label>Exact amount<input id="f-amount" type="number" min="0" step="0.01" required></label>
+          <label>Due date<input id="f-dueDate" type="date" required></label>
+        </div>
+        <label>Memo<input id="f-memo"></label>
+        <div class="two">
+          <label>Tax ID<input id="f-taxId"></label>
+          <label>Wallet hint<input id="f-walletHint"></label>
+        </div>
+        <label>Private salt, never shared in a packet<input id="f-salt" value="demo-salt-keep-private"></label>
+        <div class="two">
+          <label>Paid amount<input id="f-paidAmount" type="number" min="0" step="0.01"></label>
+          <label>Paid date<input id="f-paidOn" type="date"></label>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="commitBtn" class="btn primary small"><svg><use href="#i-lock"/></svg> Commit invoice</button>
+          <button type="button" id="payBtn" class="btn gold small"><svg><use href="#i-zap"/></svg> Record payment</button>
+        </div>
+        <p id="recordState" class="state-line" role="status"></p>
+      </form>
+
+      <div class="panel reveal">
+        <div class="panel-head"><svg><use href="#i-eyeoff"/></svg><h3>Selective disclosure</h3></div>
+        <div class="segmented" id="audienceSeg" role="tablist" aria-label="Audience"></div>
+        <p id="audiencePurpose" class="purpose"></p>
+        <div class="meter-wrap">
+          <div class="meter-label"><span>Privacy score</span><b id="privacyScore">-</b></div>
+          <div class="meter"><div id="privacyBar"></div></div>
+          <p class="meter-note">Weighted by field sensitivity. Exact amount and tax ID cost the most to reveal.</p>
+        </div>
+        <ul id="fieldList" class="field-list"></ul>
+        <h4 class="sub">Statements this packet proves</h4>
+        <ul id="statementList" class="statement-list"></ul>
+        <h4 class="sub">Leakage warnings</h4>
+        <ul id="warningList" class="warning-list"></ul>
+        <div class="btn-row">
+          <button type="button" id="copyBtn" class="btn primary small">Copy proof packet</button>
+          <button type="button" id="downloadBtn" class="btn ghost small">Download JSON</button>
+          <button type="button" id="tamperBtn" class="btn danger small">Tamper and test</button>
+        </div>
+        <p id="packetState" class="state-line" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="audiences" class="section">
+    <div class="sec-head reveal">
+      <p class="kicker">Audience comparison</p>
+      <h2>Same payment, different truth for different people.</h2>
+      <p>Computed from the invoice in the studio right now. Change the invoice and this table follows.</p>
+    </div>
+    <div id="audienceCards" class="audience-grid"></div>
+  </section>
+
+  <section id="verify" class="section">
+    <div class="sec-head reveal">
+      <p class="kicker">Verify</p>
+      <h2>Paste a packet. Watch tampering fail.</h2>
+      <p>Verification checks packet integrity, audience rules, band consistency and the honesty label. Add the full private invoice from the studio to also check the commitment.</p>
+    </div>
+    <div class="panel reveal">
+      <label>Proof packet JSON
+        <textarea id="verifyInput" rows="7" spellcheck="false" placeholder="Copy a packet from the studio and paste it here"></textarea>
+      </label>
+      <div class="btn-row">
+        <button type="button" id="verifyBtn" class="btn primary small"><svg><use href="#i-shield"/></svg> Verify packet</button>
+        <button type="button" id="verifyFullBtn" class="btn ghost small">Verify plus private invoice</button>
+        <button type="button" id="loadCurrentBtn" class="btn ghost small">Load current packet</button>
+      </div>
+      <ul id="verifyResults" class="statement-list"></ul>
+    </div>
+  </section>
+
+  <section id="proof" class="section">
+    <div class="sec-head reveal">
+      <p class="kicker">Proof and limits</p>
+      <h2>Honest about what this is.</h2>
+    </div>
+    <div class="proof-grid">
+      <article class="proof-card good reveal" data-tilt>
+        <h3><svg><use href="#i-check"/></svg> Working in this prototype</h3>
+        <ul>
+          <li>Commitment made from the full invoice plus a private salt, before payment.</li>
+          <li>Four audience presets with field level selective disclosure.</li>
+          <li>Amount band statement instead of exact amount for public and lender views.</li>
+          <li>Leakage warnings for risky field combinations.</li>
+          <li>Packet integrity hash. Tampering with revealed fields fails verification.</li>
+          <li>Pure core logic covered by automated tests. See README for the count.</li>
+        </ul>
+      </article>
+      <article class="proof-card limit reveal" data-tilt>
+        <h3><svg><use href="#i-eyeoff"/></svg> Not claimed, not built yet</h3>
+        <ul>
+          <li>No BNB Chain transaction. Nothing is deployed on chain.</li>
+          <li>No zero knowledge proof and no FHE. The hash is a deterministic demo hash.</li>
+          <li>No wallet connection, no real payment, no real money moves.</li>
+          <li>Sample invoices and tax IDs are invented demo data.</li>
+          <li>Track fit is a proposal: confidential finance on HackQuest, deadline 15 Jan 2027, 23:59 UTC. Registration and track choice still need a human decision.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="roadmap" class="section">
+    <div class="sec-head reveal">
+      <p class="kicker">Roadmap to a real entry</p>
+      <h2>From simulator to confidential finance.</h2>
+    </div>
+    <ol class="roadmap">
+      <li class="reveal"><b>Pick the partner track with eyes open.</b><span>Zama confidential finance expects FHE on BNB Smart Chain testnet. Hinkal and Privacy Pools expect private payment flows. The disclosure model here maps to all three, the cryptography does not transfer for free.</span></li>
+      <li class="reveal"><b>Replace the demo hash.</b><span>Encrypted amount and balance checks with the chosen track stack, commitment anchored on testnet, verifier contract reading only the packet.</span></li>
+      <li class="reveal"><b>Bounded auditor keys.</b><span>Time boxed viewing permission per invoice, revocable, with an access log the payer can inspect.</span></li>
+      <li class="reveal"><b>Submission pack.</b><span>Codebase, live app, X post and video pitch on HackQuest before 15 Jan 2027, 23:59 UTC. None of that has been done from this prototype.</span></li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <p>VeilPay prototype for the BNB Chain Privacy Hackathon, $65,000 base prize pool across nine tracks. Built as a local simulator. No signup, no spending, no submission has happened.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+<script src="motion.js" defer></script>
+<script src="sleek-3d.js" defer></script>
+<script src="nav-variety.js" data-mech="phantom" data-cta="Prove payment" defer></script>
+<script>window.CRYPTO_DASH={"accent": "#b45309", "dark": true, "placeholder": "Search proofs, invoices, disclosure", "title": "Privacy console", "sub": "Selective disclosure proofs without exposing the full invoice.", "chips": ["All", "Proof", "Invoice", "Score"], "filters": ["Category", "Track", "Privacy", "Time"], "rail": ["Home", "Proof", "Invoice", "Docs", "Menu"], "chartTitle": "Proof checks, sample", "big": "16 tests", "delta": "passing", "breakTitle": "Disclosure breakdown", "rows": [["Hidden fields", "Kept off the proof", "Sample", "Proof", "#f0b90b"], ["Shown fields", "Chosen by sender", "Sample", "Invoice", "#22c55e"], ["Privacy score", "Computed locally", "Sample", "Score", "#60a5fa"]], "health": 74, "healthLabel": "Privacy readiness", "assets": [["Invoice proof", "Selective", "sample", "Proof", "0,28 15,22 30,25 45,16 60,19 75,10 100,6"], ["Score check", "Local", "sample", "Score", "0,28 15,22 30,25 45,16 60,19 75,10 100,6"]], "note": "Sample console preview. No chain deployment claimed.", "series": [2, 3, 4, 3, 5, 4, 6, 5, 7, 6, 8, 7, 9, 8, 10, 9, 11, 10, 12, 11, 10, 9, 10, 11, 12, 11, 12, 13, 12, 13, 14, 15]};</script><script src="crypto-dash.js"></script><script src="chainlink.js"></script><script src="audit-fix.js" defer></script></body>
+</html>
