@@ -11,7 +11,7 @@ panel.innerHTML='<button class="cl-close" aria-label="Close menu">&times;</butto
 document.body.appendChild(panel);
 var burger=document.createElement('button');burger.className='cl-burger';burger.setAttribute('aria-label','Open menu');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-controls','cl-panel');burger.innerHTML='<span></span><span></span><span></span>';
 var header=document.querySelector('header');if(header)header.appendChild(burger);else{document.body.appendChild(burger);burger.style.cssText='position:fixed;top:14px;right:14px;z-index:1000;color:#fff'}
-function setOpen(o){panel.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu');document.body.style.overflow=o?'hidden':''}
+function setOpen(o){panel.querySelectorAll('.cl-acc').forEach(function(x){x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')});panel.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu');document.body.style.overflow=o?'hidden':''}
 burger.addEventListener('click',function(){setOpen(!panel.classList.contains('open'))});
 panel.querySelector('.cl-close').addEventListener('click',function(){setOpen(false)});
 panel.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setOpen(false)})});
