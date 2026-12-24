@@ -18,3 +18,6 @@
 - Restored 3D ring, floating invoice card, chip and marquee motion that the restore had stripped, and fixed the 460px ring overflow on mobile.
 - Menu accordions reset on open and close. Header stays reachable down the page.
 - Verified mobile 390x844 with real taps, 39 checks pass. Core tests 16 pass.
+
+## 2026-12-24 burgerfix
+Removed duplicate injected burger and panel, restored one 42px burger, panel opens on current screen, links close and land, aria syncs.

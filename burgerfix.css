@@ -1,0 +1,8 @@
+/* VeilPay burgerfix 2026-12-24: one burger, one panel, light design kept. */
+header.nav{position:sticky!important;top:0!important;z-index:1000!important;pointer-events:auto!important}
+#menuBtn{position:relative!important;z-index:1002!important;width:42px!important;height:42px!important;min-width:42px!important;margin-left:auto!important;flex:0 0 42px!important;pointer-events:auto!important;touch-action:manipulation!important;-webkit-tap-highlight-color:transparent}
+#menuBtn span{pointer-events:none!important}
+#menu{position:fixed!important;top:72px!important;right:12px!important;left:auto!important;width:min(92vw,380px)!important;min-width:min(50vw,380px)!important;max-height:calc(100dvh - 84px)!important;overflow-y:auto!important;z-index:1001!important;visibility:hidden!important;opacity:0!important;transform:translateY(-8px) scale(.98)!important;pointer-events:none!important;box-sizing:border-box!important}
+#menu.open{display:block!important;visibility:visible!important;opacity:1!important;transform:none!important;pointer-events:auto!important}
+#menu a{min-height:48px!important;font-size:18px!important}
+.cl-burger,.cl-panel{display:none!important}

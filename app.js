@@ -15,9 +15,11 @@ function setMenu(open) {
   menuBtn.classList.toggle("open", open);
   menuBtn.setAttribute("aria-expanded", String(open));
   menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  menu.setAttribute("aria-hidden", String(!open));
 }
-menuBtn.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+menuBtn.addEventListener("click", e => { e.stopPropagation(); setMenu(!menu.classList.contains("open")); });
 menu.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+document.addEventListener("click", e => { if (menu.classList.contains("open") && !e.target.closest("#menu,#menuBtn")) setMenu(false); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 
 let record = null;
