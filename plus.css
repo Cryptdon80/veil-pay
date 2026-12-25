@@ -1,0 +1,18 @@
+/* Proof desk, matches cream navy teal gold fintech layout */
+.desk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.desk-card{background:#fff;border:1px solid rgba(11,18,38,.1);border-radius:20px;padding:20px;box-shadow:0 18px 40px rgba(11,18,38,.08)}
+.desk-card h3{margin:0 0 8px;display:flex;gap:8px;align-items:center}
+.desk-card h3 svg{width:20px;height:20px;color:#0f766e}
+.desk-card p{color:#475569;line-height:1.55}
+.desk-out{margin-top:12px;line-height:1.6;color:#0b1226}
+.desk-note{font-size:.9rem;color:#64748b}
+.desk-row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px dashed rgba(11,18,38,.14);flex-wrap:wrap}
+.desk-row small{color:#64748b}
+.opt-checks{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.opt-checks label{display:inline-flex;gap:6px;align-items:center;background:#f1f5f9;border-radius:999px;padding:7px 12px;font-size:.9rem;cursor:pointer}
+.desk-card input[type=range]{width:100%;accent-color:#0f766e}
+.desk-card select,.desk-card input[type=number],.desk-card input[type=date]{width:100%;padding:10px 12px;border:1px solid rgba(11,18,38,.18);border-radius:12px;margin:6px 0 10px;font:inherit;background:#fff;color:#0b1226}
+.heat-row{display:grid;grid-template-columns:110px 1fr 74px;gap:10px;align-items:center;padding:6px 0;font-size:.92rem}
+.heat-bar{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.heat-bar i{display:block;height:100%;background:linear-gradient(90deg,#2dd4bf,#f0b90b,#dc2626);border-radius:999px;transition:width .5s ease}
+@media (prefers-reduced-motion:reduce){.heat-bar i{transition:none}}

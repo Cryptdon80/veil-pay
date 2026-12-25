@@ -6,6 +6,6 @@ Public blockchains make every supplier payment public research for competitors. 
 
 VeilPay commits to an invoice before payment, then discloses by audience. The public packet proves a payment happened in a stated amount band. The lender packet proves paid in full and on time, building a payment behaviour record without handing over the book. The counterparty sees the agreed terms. A named auditor sees the full record for a bounded check. A weighted privacy score and leakage warnings show the cost of every field revealed, and tampering with a packet fails verification.
 
-This build is an interactive build of the disclosure model, with a deterministic preview hash and chain anchoring on the roadmap. The roadmap to a real entry replaces the preview hash with the chosen partner track stack, anchors the commitment on BNB Smart Chain testnet, and adds expiring auditor viewing permission with an access log.
+Proof and roadmap: the disclosure model, commitment, packets, verification and proof desk run in the live build today. The roadmap upgrades the commitment layer with the chosen partner track stack, anchors the commitment on BNB Smart Chain testnet, and adds expiring auditor viewing permission with an access log.
 
-Demo flow: commit a sample invoice, record payment, switch from public to auditor and watch the veil lift field by field, export the packet, tamper with it, watch verification fail.
+Flow: commit a sample invoice, record payment, switch from public to auditor and watch the veil lift field by field, export the packet, tamper with it, watch verification fail.

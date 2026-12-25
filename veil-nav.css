@@ -138,3 +138,109 @@ header.veil-bar #menuBtn.veil-menu-btn.open .lines span:nth-child(3){transform:t
 header.veil-bar #menuBtn.veil-menu-btn .lines{transform:none!important;opacity:1!important;width:auto;height:auto;background:none}
 .veil-panel .txt{color:#fffdf7}
 .veil-panel a.active .txt b{color:#f0b90b}
+
+/* Theme switch: sits before the hamburger, hamburger stays rightmost.
+   Desktop order is links, Build a proof, switch. Mobile order is
+   brand, switch, Menu cell at the far right. */
+.veil-bar .veil-cta{margin-right:.7rem}
+.theme-btn{
+  flex:0 0 auto;align-self:center;width:42px;height:42px;margin-right:clamp(1rem,3vw,2.2rem);
+  display:grid;place-items:center;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(255,253,247,.28);background:rgba(255,253,247,.08);color:#ffd34d;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transition:background .2s ease,transform .2s ease;
+}
+.theme-btn:hover{background:rgba(240,185,11,.20);transform:translateY(-1px)}
+.theme-btn svg{width:19px;height:19px}
+.theme-btn .icon-sun{display:none}
+html[data-theme="dark"] .theme-btn .icon-sun{display:block}
+html[data-theme="dark"] .theme-btn .icon-moon{display:none}
+@media (max-width:900px){
+  .theme-btn{margin-left:auto;margin-right:.65rem;width:40px;height:40px}
+  header.veil-bar #menuBtn.veil-menu-btn{margin-left:0!important;padding:0 .95rem}
+}
+
+/* Dark mode, readable on every surface. Header bar is already navy. */
+html[data-theme="dark"]{
+  --ink:#0a1424;--ink2:#0f1e33;--card:#12253f;--card2:#0f1e33;
+  --line:rgba(255,253,247,.16);--text:#f4f1e6;--muted:#b9c6d6;
+  --gold:#f0b90b;--teal:#2dd4bf;--violet:#b3a6ff;--red:#fb8fab;--green:#4ade80;
+  color-scheme:dark;
+}
+html[data-theme="dark"] body{
+  background:radial-gradient(900px 500px at 85% -5%,rgba(240,185,11,.14),transparent 60%),
+    radial-gradient(800px 480px at -10% 20%,rgba(45,212,191,.14),transparent 55%),#0a1424;
+  color:var(--text);
+}
+html[data-theme="dark"] .hero{background-image:radial-gradient(rgba(255,253,247,.10) 1px,transparent 1px)}
+html[data-theme="dark"] .cl-hero{background:linear-gradient(160deg,#0d1d33,#0a2426 55%,#101a30);color:var(--text);border-bottom-color:rgba(255,253,247,.14)}
+html[data-theme="dark"] .cl-verb{color:#2dd4bf}
+html[data-theme="dark"] .cl-word{color:rgba(244,241,230,.40)}
+html[data-theme="dark"] .cl-word.active{color:#f0b90b}
+html[data-theme="dark"] .cl-lede{color:rgba(244,241,230,.82)}
+html[data-theme="dark"] .cl-ctas a:last-child{background:rgba(255,253,247,.07);color:var(--text);border-color:rgba(255,253,247,.30)}
+html[data-theme="dark"] .cl-scroll .cl-tabs button{border-color:rgba(255,253,247,.30);color:var(--text)}
+html[data-theme="dark"] .cl-scroll .cl-tabs button.active{background:#f0b90b;border-color:#f0b90b;color:#1a1402}
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .stat,
+html[data-theme="dark"] .audience-card,
+html[data-theme="dark"] .proof-card,
+html[data-theme="dark"] .roadmap li,
+html[data-theme="dark"] .desk-card,
+html[data-theme="dark"] .cl-card{
+  background:linear-gradient(165deg,#12253f,#0e1d31);color:var(--text);
+  border-color:rgba(255,253,247,.14);box-shadow:0 18px 40px rgba(0,0,0,.35);
+}
+html[data-theme="dark"] .hero-stage>.veil-card{background:linear-gradient(155deg,rgba(18,37,63,.98),rgba(13,43,46,.98));border-color:rgba(240,185,11,.45)}
+html[data-theme="dark"] .vc-foot{color:#ffd34d}
+html[data-theme="dark"] .vc-paid{color:#4ade80;border-color:rgba(74,222,128,.45)}
+html[data-theme="dark"] .chip{background:#12253f;color:var(--text);border-color:rgba(255,253,247,.20)}
+html[data-theme="dark"] .proof-pill{color:#5eead4;border-color:rgba(45,212,191,.45)}
+html[data-theme="dark"] .btn.ghost{background:rgba(255,253,247,.07);border-color:rgba(255,253,247,.30);color:var(--text)}
+html[data-theme="dark"] .btn.danger{color:#fb8fab;border-color:rgba(251,143,171,.45)}
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea{background:#0b1a2c;color:var(--text);border-color:rgba(255,253,247,.24)}
+html[data-theme="dark"] .segmented{background:#0b1a2c}
+html[data-theme="dark"] .meter-wrap{background:#0b1a2c}
+html[data-theme="dark"] .meter{background:rgba(255,253,247,.14)}
+html[data-theme="dark"] .marquee{background:rgba(255,253,247,.05)}
+html[data-theme="dark"] .state-line{color:#5eead4}
+html[data-theme="dark"] .state-line.bad{color:#fb8fab}
+html[data-theme="dark"] .warning-list li{color:#ffd34d}
+html[data-theme="dark"] .tag.shown{color:#5eead4}
+html[data-theme="dark"] .tag.hidden{color:#c4b5fd}
+html[data-theme="dark"] .desk-card p{color:#b9c6d6}
+html[data-theme="dark"] .desk-out{color:var(--text)}
+html[data-theme="dark"] .desk-note,
+html[data-theme="dark"] .desk-row small{color:#9fb0c3}
+html[data-theme="dark"] .desk-row{border-bottom-color:rgba(255,253,247,.18)}
+html[data-theme="dark"] .opt-checks label{background:#0b1a2c;color:var(--text)}
+html[data-theme="dark"] .desk-card select,
+html[data-theme="dark"] .desk-card input[type=number],
+html[data-theme="dark"] .desk-card input[type=date]{background:#0b1a2c;color:var(--text);border-color:rgba(255,253,247,.24)}
+html[data-theme="dark"] .heat-bar{background:rgba(255,253,247,.14)}
+
+/* Mobile first screen: compact word stack and hero copy, 3D stage
+   right after the calls to action so rings and the veiled card are
+   visible without scrolling. Stats follow the stage. */
+@media (max-width:640px){
+  .cl-hero{padding:16px 18px 14px}
+  .cl-hero-inner{grid-template-columns:64px minmax(0,1fr);gap:12px}
+  .cl-stack{height:100px}
+  .cl-verb{padding-top:27px;font-size:16px}
+  .cl-word{font-size:29px}
+  .cl-lede{margin-top:12px;font-size:15.5px}
+  .cl-ctas{grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .cl-ctas a{padding:13px 8px;font-size:.95rem}
+  .hero{padding:.95rem 1rem 2rem;gap:.7rem}
+  .hero-copy{display:contents}
+  .proof-pill{order:1;margin:0;font-size:.8rem}
+  .hero h1{order:2;font-size:1.95rem;line-height:1.13;margin:0}
+  .hero .lede{order:3;font-size:.98rem;line-height:1.5;margin:0}
+  .hero .cta-row{order:5;flex-wrap:nowrap}
+  .hero .cta-row .btn{flex:1;justify-content:center;padding:.8rem .5rem;font-size:.95rem;white-space:nowrap}
+  .hero-stage{order:4;min-height:370px}
+  .hero .stat-row{order:6;margin-top:.35rem}
+  .hero-stage>.veil-card{top:5%;padding:1.1rem}
+}

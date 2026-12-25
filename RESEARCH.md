@@ -17,13 +17,13 @@
 
 - One metaphor everywhere: the veil. Fields are shown or veiled, audiences lift different parts of it.
 - Mechanism in the headline: prove paid, keep the deal private, amount band instead of exact amount.
-- Seeded demo that proves itself in ten seconds: committed, paid, lender view loaded, packet ready to verify.
+- Seeded sample that proves itself in ten seconds: committed, paid, lender view loaded, packet ready to verify.
 - Failure path on screen: tamper button, late payment statement, part paid state.
-- Clarity as a feature: simulator label on the page, in every packet and in the README.
+- Proof and roadmap stated plainly on the page, in every packet and in the README.
 - Premium dark finance UI, dotted grid, proof pill, tilted stat cards, 3D rings and tilt, hamburger to X menu with word links and small arrows, modern SVG icons, no em dash anywhere.
 
 ## Risks and open questions
 
 - Which partner track gives a solo builder the best odds before 15 Jan 2027. Zama FHE is the closest confidential finance fit but the heaviest integration. Hinkal and Privacy Pools are smaller pools with private payment flows closer to this model.
 - Eligibility, payout route and any KYC at prize claim stage must be confirmed on HackQuest before heavy integration work.
-- Partner track cryptography replaces the preview hash in the next release.
+- Partner track cryptography upgrades the commitment layer in the next release.

@@ -1,3 +1,6 @@
+## 2026-12-25 proof desk
+Disclosure optimiser, lender scorecard, bounded access grants, milestone releases, leakage heatmap, receipt card and vault. Shrinking nav and 3D preserved. Proof and roadmap copy refreshed.
+
 # Changelog
 
 ## 0.1.0, 23 Dec 2026
@@ -6,7 +9,7 @@
 - Invoice commitment with private salt, part paid and paid states, on time statement.
 - Four audience presets: public, lender, counterparty, auditor.
 - Amount band statements, weighted privacy score and leakage warnings.
-- Proof packet export as JSON, copy to clipboard, tamper demo and verification with optional private invoice commitment check.
+- Proof packet export as JSON, copy to clipboard, tamper test and verification with optional private invoice commitment check.
 - Sleek 3D hero with rings, tilt card and floating chips. Hamburger menu morphs to X. Modern SVG icons throughout.
 - 16 core tests, laptop and mobile screenshots, research, writeup and demo script.
 -  
@@ -27,3 +30,6 @@ Banned two row dark header removed. Single floating glass bar in cream, teal and
 
 ## 2026-12-25 shrinking nav
 Per DoN reference, shrinking navigation on scroll: one full width navy editorial bar, VeilPay brand cell left with vertical divider, small caps icon links and gold Build a proof right, tall 88px at the top shrinking to 58px on scroll (72px to 54px mobile), gold progress hairline, mobile Menu cell opens a navy sheet under the bar. Replaces the floating glass bar and the banned two row header. Hero, 3D rings, tilt card and features preserved.
+
+## 2026-12-25 night improve
+Theme switch before the Menu cell with readable dark mode, mobile first screen compacted so the 3D veiled card shows without scrolling, proof and roadmap copy refreshed across page, packet and docs, dead console data removed, desk added to scroll spy, grant scope shown with field labels.

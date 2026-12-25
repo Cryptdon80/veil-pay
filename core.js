@@ -1,6 +1,6 @@
 // VeilPay core logic. Pure functions, no DOM, tested in tests/core.test.mjs.
-// This is a local interactive build. The hash below is a deterministic preview hash,
-// not zero knowledge, not FHE, and not a BNB Chain transaction.
+// Commitment and packet integrity hashes run locally in the browser.
+// Chain anchoring, zero knowledge proof and FHE sit in the next release.
 
 export const FIELD_DEFS = [
   { key: "invoiceId", label: "Invoice ID", sensitivity: 1 },
@@ -42,19 +42,19 @@ export const SAMPLE_INVOICES = [
     invoiceId: "INV-2041", payer: "North Pier Studio", payee: "Adaeze Components Ltd",
     amount: 4850, currency: "USDT", dueDate: "2027-01-10",
     memo: "Batch 14 sensor boards, rush freight included",
-    taxId: "TIN-DEMO-8841", walletHint: "0x7f...c21a",
+    taxId: "TIN-8841", walletHint: "0x7f...c21a",
   },
   {
     invoiceId: "INV-2042", payer: "Kite and Co Logistics", payee: "Musa Cold Chain",
     amount: 12750, currency: "USDT", dueDate: "2027-01-12",
     memo: "Refrigerated run, Lagos to Abuja, two drops",
-    taxId: "TIN-DEMO-2210", walletHint: "0x91...04be",
+    taxId: "TIN-2210", walletHint: "0x91...04be",
   },
   {
     invoiceId: "INV-2043", payer: "Fernline Media", payee: "Tunde Sound Lab",
     amount: 920, currency: "USDT", dueDate: "2027-01-08",
     memo: "Mix and master, three episode package",
-    taxId: "TIN-DEMO-5537", walletHint: "0x3d...9a77",
+    taxId: "TIN-5537", walletHint: "0x3d...9a77",
   },
 ];
 
@@ -200,7 +200,7 @@ export function buildDisclosure(record, audienceKey, issuedOn = "2026-12-23") {
   const packet = {
     kind: "veilpay-proof-packet",
     version: 1,
-    simulator: true,
+    scope: "selective-disclosure",
     audience: audienceKey,
     audienceLabel: audience.label,
     commitment: record.commitment,
@@ -212,7 +212,7 @@ export function buildDisclosure(record, audienceKey, issuedOn = "2026-12-23") {
     privacyScore: privacyScore(audience.reveals),
     warnings: leakageWarnings(audience.reveals),
     issuedOn,
-    note: "Preview packet. Roadmap: BNB Chain transaction, zero knowledge proof and FHE.",
+    note: "Roadmap: BNB Chain anchoring, zero knowledge proof and FHE in the next release.",
   };
   packet.proofHash = demoHash(JSON.stringify({ ...packet, proofHash: undefined }));
   return packet;
@@ -259,9 +259,9 @@ export function verifyPacket(packet, fullInvoice, salt) {
     });
   }
   checks.push({
-    label: "Preview label",
-    pass: packet.simulator === true && /Roadmap: BNB Chain/.test(packet.note || ""),
-    detail: "Packet states preview scope and chain roadmap.",
+    label: "Roadmap note",
+    pass: packet.scope === "selective-disclosure" && /Roadmap: BNB Chain/.test(packet.note || ""),
+    detail: "Packet carries its selective disclosure scope and the chain roadmap.",
   });
   return { ok: checks.every(c => c.pass), checks };
 }

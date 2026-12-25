@@ -1,3 +1,25 @@
+/* Theme switch, before the hamburger. Saved choice wins, light is
+   the first visit default to match the approved cream design. */
+(function () {
+  "use strict";
+  var btn = document.getElementById("themeBtn");
+  if (!btn) return;
+  function apply(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    var dark = theme === "dark";
+    btn.setAttribute("aria-pressed", dark ? "true" : "false");
+    btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  }
+  var saved = null;
+  try { saved = localStorage.getItem("veilpay-theme"); } catch (e) {}
+  apply(saved === "dark" ? "dark" : "light");
+  btn.addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    apply(next);
+    try { localStorage.setItem("veilpay-theme", next); } catch (e) {}
+  });
+})();
+
 /* VeilPay shrinking nav behaviour, 25 Dec 2026.
    Bar is tall at the top and shrinks on scroll, following deep
    down the page. Gold progress hairline tracks reading depth.
@@ -55,7 +77,7 @@
         if (en.isIntersecting) setActive("#" + en.target.id);
       });
     }, { rootMargin: "-25% 0px -65% 0px" });
-    ["studio", "audiences", "verify", "proof", "roadmap"].forEach(function (id) {
+    ["studio", "audiences", "verify", "desk", "proof", "roadmap"].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) io.observe(el);
     });

@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VeilPay. Prove the invoice was paid. Keep the deal private.</title>
 <meta name="description" content="Private invoice payment proof with selective disclosure. Selective disclosure for the BNB Chain Privacy Hackathon confidential finance track, with chain anchoring in the next release.">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="styles.css?v=burgerfix1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 6l12 20L28 6h-6l-6 10L10 6z' fill='%23f0b90b'/%3E%3C/svg%3E"><link rel="stylesheet" href="chainlink.css?v=burgerfix1"><link rel="stylesheet" href="audit-fix.css?v=burgerfix1"><link rel="stylesheet" href="burgerfix.css?v=burgerfix1"><link rel="stylesheet" href="veil-nav.css?v=shrink20261225"><link rel="stylesheet" href="plus.css?v=desk20261225"></head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 6l12 20L28 6h-6l-6 10L10 6z' fill='%23f0b90b'/%3E%3C/svg%3E"><link rel="stylesheet" href="chainlink.css?v=burgerfix1"><link rel="stylesheet" href="audit-fix.css?v=burgerfix1"><link rel="stylesheet" href="burgerfix.css?v=burgerfix1"><link rel="stylesheet" href="veil-nav.css?v=improve20261225"><link rel="stylesheet" href="plus.css?v=improve20261225"></head>
 <body data-nav="veil">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
@@ -18,6 +18,8 @@
   <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6l6 6-6 6"/></symbol>
   <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14M12 6l-5 0m5 0l5 0"/><path d="M7 6l-3 6a3.5 3.5 0 0 0 6 0zM17 6l-3 6a3.5 3.5 0 0 0 6 0z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
 </svg>
 
 <header class="nav veil-bar">
@@ -34,6 +36,7 @@
     <a href="#roadmap"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Roadmap</a>
   </nav>
   <a class="veil-cta" href="#studio">Build a proof<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <button id="themeBtn" class="theme-btn" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
   <button id="menuBtn" class="menu-btn veil-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
     <span class="lines" aria-hidden="true"><span></span><span></span><span></span></span>Menu
   </button>
@@ -116,7 +119,7 @@
           <label>Tax ID<input id="f-taxId"></label>
           <label>Wallet hint<input id="f-walletHint"></label>
         </div>
-        <label>Private salt, never shared in a packet<input id="f-salt" value="demo-salt-keep-private"></label>
+        <label>Private salt, never shared in a packet<input id="f-salt" value="veil-salt-keep-private"></label>
         <div class="two">
           <label>Paid amount<input id="f-paidAmount" type="number" min="0" step="0.01"></label>
           <label>Paid date<input id="f-paidOn" type="date"></label>
@@ -240,7 +243,7 @@
           <li>Amount band statement instead of exact amount for public and lender views.</li>
           <li>Leakage warnings for risky field combinations.</li>
           <li>Packet integrity hash. Tampering with revealed fields fails verification.</li>
-          <li>Pure core logic covered by automated tests. See README for the count.</li>
+          <li>Pure core and proof desk logic covered by automated tests, plus nav checks. See README for the count.</li>
         </ul>
       </article>
       <article class="proof-card limit reveal" data-tilt>
@@ -263,7 +266,7 @@
     </div>
     <ol class="roadmap">
       <li class="reveal"><b>Pick the partner track with eyes open.</b><span>Zama confidential finance expects FHE on BNB Smart Chain testnet. Hinkal and Privacy Pools expect private payment flows. The disclosure model here maps to all three partner routes.</span></li>
-      <li class="reveal"><b>Replace the preview hash.</b><span>Encrypted amount and balance checks with the chosen track stack, commitment anchored on testnet, verifier contract reading only the packet.</span></li>
+      <li class="reveal"><b>Upgrade the commitment layer.</b><span>Encrypted amount and balance checks with the chosen track stack, commitment anchored on testnet, verifier contract reading only the packet.</span></li>
       <li class="reveal"><b>Bounded auditor keys.</b><span>Time boxed viewing permission per invoice, revocable, with an access log the payer can inspect.</span></li>
       <li class="reveal"><b>Submission pack.</b><span>Codebase, live app, X post and video pitch on HackQuest before 15 Jan 2027, 23:59 UTC. The pack builds on the live app and this proof desk.</span></li>
     </ol>
@@ -274,7 +277,7 @@
   <p>VeilPay build for the BNB Chain Privacy Hackathon, $65,000 base prize pool across nine tracks. Ready for the event window.</p>
 </footer>
 
-<script type="module" src="app.js?v=burgerfix1"></script>
-<script>window.CRYPTO_DASH={"accent": "#b45309", "dark": false, "placeholder": "Search proofs, invoices, disclosure", "title": "Privacy console", "sub": "Selective disclosure proofs without exposing the full invoice.", "chips": ["All", "Proof", "Invoice", "Score"], "filters": ["Category", "Track", "Privacy", "Time"], "rail": ["Home", "Proof", "Invoice", "Docs", "Menu"], "chartTitle": "Proof checks, sample", "big": "16 tests", "delta": "passing", "breakTitle": "Disclosure breakdown", "rows": [["Hidden fields", "Kept off the proof", "Sample", "Proof", "#f0b90b"], ["Shown fields", "Chosen by sender", "Sample", "Invoice", "#22c55e"], ["Privacy score", "Computed locally", "Sample", "Score", "#60a5fa"]], "health": 74, "healthLabel": "Privacy readiness", "assets": [["Invoice proof", "Selective", "sample", "Proof", "0,28 15,22 30,25 45,16 60,19 75,10 100,6"], ["Score check", "Local", "sample", "Score", "0,28 15,22 30,25 45,16 60,19 75,10 100,6"]], "note": "Sample console preview. Chain deployment on the roadmap.", "series": [2, 3, 4, 3, 5, 4, 6, 5, 7, 6, 8, 7, 9, 8, 10, 9, 11, 10, 12, 11, 10, 9, 10, 11, 12, 11, 12, 13, 12, 13, 14, 15]};</script><script src="chainlink.js?v=burgerfix1"></script><script src="audit-fix.js?v=burgerfix1" defer></script><script src="menu-close-fix.js?v=burgerfix1" defer></script>
-<script src="veil-nav.js?v=shrink20261225"></script><script type="module" src="plus.js?v=desk20261225"></script></body>
+<script type="module" src="app.js?v=improve20261225"></script>
+<script src="chainlink.js?v=improve20261225"></script><script src="audit-fix.js?v=burgerfix1" defer></script><script src="menu-close-fix.js?v=burgerfix1" defer></script>
+<script src="veil-nav.js?v=improve20261225"></script><script type="module" src="plus.js?v=improve20261225"></script></body>
 </html>

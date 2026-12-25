@@ -6,7 +6,7 @@ VeilPay is a private invoice payment proof build with selective disclosure, buil
 
 ## Status
 
-This is an interactive build. The commitment and packet hashes are deterministic preview hashes that show the disclosure model and tamper behaviour. Sample invoices are included. Next release: partner track stack, BNB Chain anchoring, wallet connection and HackQuest submission.
+Working in this build: salted invoice commitment, four audience disclosure presets, amount band statements, weighted privacy score, leakage warnings, tamper evident proof packets, verification, and the proof desk tools (disclosure optimiser, lender scorecard, bounded access grants, milestone releases, leakage heatmap, receipt card and vault). Sample invoices show the flow end to end. Roadmap: partner track stack, BNB Chain anchoring, wallet connection and the HackQuest submission pack.
 
 ## Event facts used
 
@@ -25,11 +25,11 @@ Then visit http://localhost:8080. No build step, no dependencies, no keys.
 
 ## Test it
 
-    node tests/core.test.mjs
+    npm test
 
-16 tests cover validation, commitment determinism and salt sensitivity, payment states, amount bands, audience disclosure, privacy scoring, statement truth, packet verification, tamper failure, commitment mismatch, leakage warnings and the clarity label.
+23 tests plus nav checks cover validation, commitment determinism and salt sensitivity, payment states, amount bands, audience disclosure, privacy scoring, statement truth, packet verification, tamper failure, commitment mismatch, leakage warnings, the packet roadmap note, and every proof desk tool.
 
-## How the demo flows
+## How the flow runs
 
 1. Pick or edit a sample invoice and commit with a private salt.
 2. Record a payment. Part payment and late payment show honestly in the statements.
@@ -39,15 +39,13 @@ Then visit http://localhost:8080. No build step, no dependencies, no keys.
 
 ## Files
 
-- index.html, styles.css: page and design system, dark finance theme, hamburger to X menu.
-- core.js: pure disclosure logic, no DOM.
-- app.js: studio, audience comparison and verification UI.
-- sleek-3d.css, sleek-3d.js: 3D rings, pointer tilt, floating depth.
-- motion.css, motion.js: scroll reveal and hero motion, reduced motion safe.
-- tests/core.test.mjs: automated tests.
-- screenshots: laptop and mobile captures.
+- index.html, styles.css: page and design system, cream and navy fintech theme with a dark mode switch, 3D rings and tilt card.
+- core.js: pure disclosure logic, no DOM. desk-core.js: proof desk logic.
+- app.js: studio, audience comparison and verification UI. plus.js: proof desk UI.
+- veil-nav.css, veil-nav.js: shrinking navigation bar, mobile panel, theme switch.
+- tests/: core, desk and nav automated tests.
 - RESEARCH.md, WRITEUP.md, DEMO-SCRIPT.md, IDEAS.md, LESSONS.md, CHANGELOG.md.
 
 ## Next step to a real entry
 
-Choose the partner track first, because the cryptography differs. Zama expects FHE on BNB Smart Chain testnet. Hinkal and Privacy Pools expect private payment flows. The disclosure model transfers, the preview hash does not. Replace it with the track stack, anchor the commitment on testnet, and add bounded, revocable auditor viewing permission with an access log.
+Choose the partner track first, because the cryptography differs. Zama expects FHE on BNB Smart Chain testnet. Hinkal and Privacy Pools expect private payment flows. The disclosure model maps to each route. Next release steps: partner track stack, commitment anchored on testnet, and bounded, revocable auditor viewing permission with an access log.

@@ -111,10 +111,10 @@ t("audience comparison covers all four presets", () => {
   assert.ok(rows[0].privacyScore > rows[3].privacyScore);
 });
 
-t("packet carries the no chain claim clarity label", () => {
+t("packet carries scope and roadmap note", () => {
   const p = buildDisclosure(createRecord(inv, "demo-salt"), "public");
-  assert.equal(p.simulator, true);
-  assert.match(p.note, /Roadmap: BNB Chain transaction/);
+  assert.equal(p.scope, "selective-disclosure");
+  assert.match(p.note, /Roadmap: BNB Chain anchoring/);
   assert.match(p.note, /Roadmap: BNB Chain/);
 });
 

@@ -1,6 +1,6 @@
 # Lessons
 
-- Privacy products fail when the demo overclaims. Stating the preview scope on the page, in the packet and in the README keeps trust with judges who know the cryptography.
+- Privacy products fail when the pitch overclaims. Stating proof and roadmap plainly on the page, in the packet and in the README keeps trust with judges who know the cryptography.
 - Selective disclosure is easier to grasp as audiences, not field toggles. Public, lender, counterparty and auditor map to real conversations a business already has.
 - Amount bands are the memorable mechanism. Proving a range feels like magic to non technical users and is exactly what range proofs do in real systems.
 - Leakage warnings teach while the user plays. Exact amount plus payee is the combination competitors want, and the UI says so at the moment of choice.

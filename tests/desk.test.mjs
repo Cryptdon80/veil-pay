@@ -1,0 +1,11 @@
+import assert from "node:assert";
+import { optimiseDisclosure, behaviourScorecard, accessGrant, milestonePlan, leakageHeat, receiptModel } from "../desk-core.js";
+let n=0; const t=(name,fn)=>{fn();n++;console.log("ok",name)};
+t("optimiser picks tightest veil meeting target",()=>{const r=optimiseDisclosure(70,["dueDate"]);assert.equal(r.audience,"lender");assert.ok(r.score>=70)});
+t("optimiser custom when must fields exceed presets",()=>{const r=optimiseDisclosure(50,["memo","amount"]);assert.equal(r.custom,true);assert.deepEqual(r.reveals,["memo","amount"])});
+t("scorecard grades on time behaviour",()=>{const s=behaviourScorecard([{amount:900,dueDate:"2027-01-10",paidOn:"2027-01-09"},{amount:4000,dueDate:"2027-01-10",paidOn:"2027-01-12"}]);assert.equal(s.onTimeRate,50);assert.equal(s.grade,"C")});
+t("grant expiry and scope",()=>{const g=accessGrant("auditor","2026-12-25",14);assert.equal(g.expiresOn,"2027-01-08");assert.ok(g.scope.includes("taxId"))});
+t("milestones sum to total",()=>{const p=milestonePlan(4850,3);assert.equal(p.sum,4850);assert.equal(p.rows.length,3)});
+t("heatmap veiled fields cold",()=>{const h=leakageHeat(["invoiceId"]);assert.equal(h.rows.find(r=>r.key==="amount").heat,0);assert.ok(h.score>90)});
+t("receipt hides exact amount",()=>{const m=receiptModel({invoiceId:"INV-1",band:"2,500 to 5,000 USDT",score:80});assert.ok(!JSON.stringify(m).includes("4850"))});
+console.log(n+" desk tests passed");

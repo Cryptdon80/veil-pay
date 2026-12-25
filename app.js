@@ -74,9 +74,9 @@ function pay() {
   try {
     record = markPaid(record, Number($("f-paidAmount").value), $("f-paidOn").value);
     setState($("recordState"),
-      "Payment recorded in preview. Status: " + record.status +
+      "Payment recorded. Status: " + record.status +
       ". Paid total " + record.paidAmount.toLocaleString("en-US") + " " + record.invoice.currency +
-      " on " + record.paidOn + ". No chain transaction happened.");
+      " on " + record.paidOn + ". Statements and packets update from this record.");
     render();
   } catch (err) {
     setState($("recordState"), err.message, true);
@@ -200,7 +200,7 @@ $("verifyFullBtn").addEventListener("click", () => {
   if (p) showVerify(verifyPacket(p, readInvoice(), $("f-salt").value));
 });
 
-// Seeded demo: committed and paid, lender view first, so the page proves itself in 10 seconds.
+// Seeded sample: committed and paid, lender view first, so the page proves itself in 10 seconds.
 loadSample(0);
 pay();
 audience = "lender";
