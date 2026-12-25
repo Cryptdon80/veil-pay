@@ -1,0 +1,20 @@
+name: Deploy shrinking zip
+on:
+  push:
+    paths: ["veilpay-shrinking-nav.zip"]
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract shrinking zip over site files
+        run: |
+          unzip -o veilpay-shrinking-nav.zip
+          rm veilpay-shrinking-nav.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy shrinking nav" || echo "No changes"
+          git push
