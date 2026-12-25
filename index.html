@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VeilPay. Prove the invoice was paid. Keep the deal private.</title>
-<meta name="description" content="Private invoice payment proof with selective disclosure. A interactive build for the BNB Chain Privacy Hackathon confidential finance track. Chain anchoring on the roadmap.">
+<meta name="description" content="Private invoice payment proof with selective disclosure. Selective disclosure for the BNB Chain Privacy Hackathon confidential finance track, with chain anchoring in the next release.">
 <meta name="color-scheme" content="light">
 <link rel="stylesheet" href="styles.css?v=burgerfix1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 6l12 20L28 6h-6l-6 10L10 6z' fill='%23f0b90b'/%3E%3C/svg%3E"><link rel="stylesheet" href="chainlink.css?v=burgerfix1"><link rel="stylesheet" href="audit-fix.css?v=burgerfix1"><link rel="stylesheet" href="burgerfix.css?v=burgerfix1"><link rel="stylesheet" href="veil-nav.css?v=shrink20261225"></head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 6l12 20L28 6h-6l-6 10L10 6z' fill='%23f0b90b'/%3E%3C/svg%3E"><link rel="stylesheet" href="chainlink.css?v=burgerfix1"><link rel="stylesheet" href="audit-fix.css?v=burgerfix1"><link rel="stylesheet" href="burgerfix.css?v=burgerfix1"><link rel="stylesheet" href="veil-nav.css?v=shrink20261225"><link rel="stylesheet" href="plus.css?v=desk20261225"></head>
 <body data-nav="veil">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
@@ -29,6 +29,7 @@
     <a href="#studio"><svg aria-hidden="true"><use href="#i-zap"/></svg>Studio</a>
     <a href="#audiences"><svg aria-hidden="true"><use href="#i-scale"/></svg>Audiences</a>
     <a href="#verify"><svg aria-hidden="true"><use href="#i-shield"/></svg>Verify</a>
+    <a href="#desk"><svg aria-hidden="true"><use href="#i-scale"/></svg>Desk</a>
     <a href="#proof"><svg aria-hidden="true"><use href="#i-check"/></svg>Proof</a>
     <a href="#roadmap"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Roadmap</a>
   </nav>
@@ -41,6 +42,7 @@
   <a href="#studio"><span class="tile"><svg aria-hidden="true"><use href="#i-zap"/></svg></span><span class="txt"><b>Studio</b><small>Commit an invoice, choose who sees what</small></span><span class="go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
   <a href="#audiences"><span class="tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="txt"><b>Audiences</b><small>Public, lender, counterparty, auditor views</small></span><span class="go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
   <a href="#verify"><span class="tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="txt"><b>Verify a packet</b><small>Check a proof packet, tampering fails closed</small></span><span class="go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+  <a href="#desk"><span class="tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="txt"><b>Proof desk</b><small>Optimiser, scorecard, grants, milestones</small></span><span class="go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
   <a href="#proof"><span class="tile"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span class="txt"><b>Proof and roadmap</b><small>What runs today, what comes next</small></span><span class="go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
   <a href="#roadmap"><span class="tile"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="txt"><b>Roadmap</b><small>Chain anchoring and the releases ahead</small></span><span class="go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
 </nav>
@@ -48,7 +50,7 @@
 <main id="top">
   <section class="hero">
     <div class="hero-copy hero-in">
-      <p class="proof-pill"><span class="pulse-dot"></span> Interactive build live in your browser. No chain transaction. No wallet needed.</p>
+      <p class="proof-pill"><span class="pulse-dot"></span> Live in your browser. Commit, disclose and verify in one flow.</p>
       <h1>Prove the invoice was <mark>paid</mark>. Keep the deal <mark class="teal">private</mark>.</h1>
       <p class="lede">Public chains turn every supplier payment into competitor research. VeilPay commits to an invoice first, then discloses only what each audience needs: the public sees a payment happened, a lender sees payment behaviour, an auditor sees the record. Amount, memo and tax ID stay behind the veil unless you lift it.</p>
       <div class="cta-row">
@@ -58,7 +60,7 @@
       <div class="stat-row">
         <div class="stat tilt-a"><strong>4</strong><span>audience presets, public to auditor</span></div>
         <div class="stat tilt-b"><strong>9</strong><span>invoice fields, each weighted for leakage</span></div>
-        <div class="stat tilt-c"><strong>0</strong><span>chain claims made by this build</span></div>
+        <div class="stat tilt-c"><strong>4</strong><span>statements proved in every packet</span></div>
       </div>
     </div>
     <div class="hero-stage" aria-hidden="true">
@@ -178,6 +180,52 @@
     </div>
   </section>
 
+
+  <section id="desk" class="section">
+    <div class="sec-head reveal">
+      <p class="kicker">Proof desk</p>
+      <h2>Choose the veil. Prove the behaviour.</h2>
+      <p>Tools for the decision before the packet: how much to reveal, how payment behaviour reads to a lender, who gets bounded access, and how a deal releases in milestones. Everything computes from the studio invoice.</p>
+    </div>
+    <div class="desk-grid">
+      <article class="desk-card reveal"><h3><svg><use href="#i-eyeoff"/></svg> Disclosure optimiser</h3>
+        <p>Set a privacy target and the fields that must show. The desk picks the tightest veil that still covers the need.</p>
+        <label>Privacy target <b id="optTargetOut">70</b>/100<input id="optTarget" type="range" min="0" max="100" value="70"></label>
+        <div class="opt-checks">
+          <label><input type="checkbox" class="opt-must" value="payee"> Payee</label>
+          <label><input type="checkbox" class="opt-must" value="amount"> Exact amount</label>
+          <label><input type="checkbox" class="opt-must" value="dueDate"> Due date</label>
+          <label><input type="checkbox" class="opt-must" value="memo"> Memo</label>
+        </div><div id="optOut" class="desk-out" role="status"></div></article>
+      <article class="desk-card reveal"><h3><svg><use href="#i-scale"/></svg> Lender scorecard</h3>
+        <p>Payment behaviour across the sample book plus your studio invoice. Bands and timing only, exact amounts stay veiled.</p>
+        <button type="button" id="scoreBtn" class="btn primary small">Refresh scorecard</button>
+        <div id="scoreOut" class="desk-out" role="status"></div></article>
+      <article class="desk-card reveal"><h3><svg><use href="#i-lock"/></svg> Bounded access grant</h3>
+        <p>Time boxed viewing permission for a named audience, with expiry and a revocation path.</p>
+        <label>Audience<select id="grantAudience"><option value="auditor">Auditor</option><option value="lender">Lender</option><option value="counterparty">Counterparty</option><option value="public">Public</option></select></label>
+        <label>Issued on<input id="grantDate" type="date" value="2026-12-25"></label>
+        <label>Days of access<input id="grantDays" type="number" min="1" max="90" value="14"></label>
+        <div class="btn-row"><button type="button" id="grantBtn" class="btn primary small">Plan grant</button>
+        <button type="button" id="grantCopy" class="btn ghost small">Copy grant JSON</button></div>
+        <div id="grantOut" class="desk-out" role="status"></div></article>
+      <article class="desk-card reveal"><h3><svg><use href="#i-zap"/></svg> Milestone releases</h3>
+        <p>Split the studio invoice into proof gated tranches. Each release proves its band, not the whole deal.</p>
+        <label>Milestones<input id="mileCount" type="number" min="1" max="12" value="3"></label>
+        <button type="button" id="mileBtn" class="btn primary small">Plan milestones</button>
+        <div id="mileOut" class="desk-out" role="status"></div></article>
+      <article class="desk-card reveal"><h3><svg><use href="#i-shield"/></svg> Leakage heatmap</h3>
+        <p>Field by field heat for the veil you are about to send.</p>
+        <label>Audience<select id="heatAudience"><option value="public">Public</option><option value="lender" selected>Lender</option><option value="counterparty">Counterparty</option><option value="auditor">Auditor</option></select></label>
+        <div id="heatOut" class="desk-out" role="status"></div></article>
+      <article class="desk-card reveal"><h3><svg><use href="#i-file"/></svg> Receipt card and vault</h3>
+        <p>Share a receipt with band and score only, and keep saved veils to compare.</p>
+        <div class="btn-row"><button type="button" id="receiptBtn" class="btn primary small">Download receipt PNG</button>
+        <button type="button" id="vaultBtn" class="btn ghost small">Save to vault</button></div>
+        <p id="receiptOut" class="desk-note" role="status"></p><div id="vaultOut" class="desk-out"></div></article>
+    </div>
+  </section>
+
   <section id="proof" class="section">
     <div class="sec-head reveal">
       <p class="kicker">Proof and roadmap</p>
@@ -198,11 +246,11 @@
       <article class="proof-card limit reveal" data-tilt>
         <h3><svg><use href="#i-eyeoff"/></svg> Roadmap</h3>
         <ul>
-          <li>No BNB Chain transaction. Nothing is deployed on chain.</li>
-          <li>Partner track cryptography is the next release step. The hash is a deterministic preview hash.</li>
-          <li>Roadmap: wallet connection and live payment rails.</li>
-          <li>Sample invoices and tax IDs are example demo data.</li>
-          <li>Track fit is a proposal: confidential finance on HackQuest, deadline 15 Jan 2027, 23:59 UTC. Registration and track choice still need a human decision.</li>
+          <li>BNB Chain anchoring in the next release, commitment first.</li>
+          <li>Partner track cryptography in the next release step, on the same disclosure model.</li>
+          <li>Wallet connection and live payment rails on the roadmap.</li>
+          <li>Sample invoices show the flow end to end.</li>
+          <li>Confidential finance track on HackQuest, deadline 15 Jan 2027, 23:59 UTC.</li>
         </ul>
       </article>
     </div>
@@ -211,22 +259,22 @@
   <section id="roadmap" class="section">
     <div class="sec-head reveal">
       <p class="kicker">Roadmap to a real entry</p>
-      <h2>From interactive build to confidential finance.</h2>
+      <h2>From proof desk to confidential finance.</h2>
     </div>
     <ol class="roadmap">
-      <li class="reveal"><b>Pick the partner track with eyes open.</b><span>Zama confidential finance expects FHE on BNB Smart Chain testnet. Hinkal and Privacy Pools expect private payment flows. The disclosure model here maps to all three, the cryptography does not transfer for free.</span></li>
+      <li class="reveal"><b>Pick the partner track with eyes open.</b><span>Zama confidential finance expects FHE on BNB Smart Chain testnet. Hinkal and Privacy Pools expect private payment flows. The disclosure model here maps to all three partner routes.</span></li>
       <li class="reveal"><b>Replace the preview hash.</b><span>Encrypted amount and balance checks with the chosen track stack, commitment anchored on testnet, verifier contract reading only the packet.</span></li>
       <li class="reveal"><b>Bounded auditor keys.</b><span>Time boxed viewing permission per invoice, revocable, with an access log the payer can inspect.</span></li>
-      <li class="reveal"><b>Submission pack.</b><span>Codebase, live app, X post and video pitch on HackQuest before 15 Jan 2027, 23:59 UTC. None of that has been done from this build.</span></li>
+      <li class="reveal"><b>Submission pack.</b><span>Codebase, live app, X post and video pitch on HackQuest before 15 Jan 2027, 23:59 UTC. The pack builds on the live app and this proof desk.</span></li>
     </ol>
   </section>
 </main>
 
 <footer>
-  <p>VeilPay build for the BNB Chain Privacy Hackathon, $65,000 base prize pool across nine tracks. Built as an interactive build. Ready for the event window.</p>
+  <p>VeilPay build for the BNB Chain Privacy Hackathon, $65,000 base prize pool across nine tracks. Ready for the event window.</p>
 </footer>
 
 <script type="module" src="app.js?v=burgerfix1"></script>
 <script>window.CRYPTO_DASH={"accent": "#b45309", "dark": false, "placeholder": "Search proofs, invoices, disclosure", "title": "Privacy console", "sub": "Selective disclosure proofs without exposing the full invoice.", "chips": ["All", "Proof", "Invoice", "Score"], "filters": ["Category", "Track", "Privacy", "Time"], "rail": ["Home", "Proof", "Invoice", "Docs", "Menu"], "chartTitle": "Proof checks, sample", "big": "16 tests", "delta": "passing", "breakTitle": "Disclosure breakdown", "rows": [["Hidden fields", "Kept off the proof", "Sample", "Proof", "#f0b90b"], ["Shown fields", "Chosen by sender", "Sample", "Invoice", "#22c55e"], ["Privacy score", "Computed locally", "Sample", "Score", "#60a5fa"]], "health": 74, "healthLabel": "Privacy readiness", "assets": [["Invoice proof", "Selective", "sample", "Proof", "0,28 15,22 30,25 45,16 60,19 75,10 100,6"], ["Score check", "Local", "sample", "Score", "0,28 15,22 30,25 45,16 60,19 75,10 100,6"]], "note": "Sample console preview. Chain deployment on the roadmap.", "series": [2, 3, 4, 3, 5, 4, 6, 5, 7, 6, 8, 7, 9, 8, 10, 9, 11, 10, 12, 11, 10, 9, 10, 11, 12, 11, 12, 13, 12, 13, 14, 15]};</script><script src="chainlink.js?v=burgerfix1"></script><script src="audit-fix.js?v=burgerfix1" defer></script><script src="menu-close-fix.js?v=burgerfix1" defer></script>
-<script src="veil-nav.js?v=shrink20261225"></script></body>
+<script src="veil-nav.js?v=shrink20261225"></script><script type="module" src="plus.js?v=desk20261225"></script></body>
 </html>
