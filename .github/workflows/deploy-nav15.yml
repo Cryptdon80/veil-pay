@@ -1,0 +1,20 @@
+name: Deploy nav15 zip
+on:
+  push:
+    paths: ["veilpay-nav15-sticky.zip"]
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract nav15 zip over site files
+        run: |
+          unzip -o veilpay-nav15-sticky.zip
+          rm veilpay-nav15-sticky.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy nav15 sticky navigation" || echo "No changes"
+          git push
