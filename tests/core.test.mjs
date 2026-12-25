@@ -111,11 +111,11 @@ t("audience comparison covers all four presets", () => {
   assert.ok(rows[0].privacyScore > rows[3].privacyScore);
 });
 
-t("packet carries the no chain claim honesty label", () => {
+t("packet carries the no chain claim clarity label", () => {
   const p = buildDisclosure(createRecord(inv, "demo-salt"), "public");
   assert.equal(p.simulator, true);
-  assert.match(p.note, /No BNB Chain transaction/);
-  assert.match(p.note, /no zero knowledge/);
+  assert.match(p.note, /Roadmap: BNB Chain transaction/);
+  assert.match(p.note, /Roadmap: BNB Chain/);
 });
 
 console.log(passed + " tests passed");

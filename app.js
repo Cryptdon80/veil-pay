@@ -74,7 +74,7 @@ function pay() {
   try {
     record = markPaid(record, Number($("f-paidAmount").value), $("f-paidOn").value);
     setState($("recordState"),
-      "Payment recorded in the simulator. Status: " + record.status +
+      "Payment recorded in preview. Status: " + record.status +
       ". Paid total " + record.paidAmount.toLocaleString("en-US") + " " + record.invoice.currency +
       " on " + record.paidOn + ". No chain transaction happened.");
     render();

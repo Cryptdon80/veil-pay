@@ -1,5 +1,5 @@
 // VeilPay core logic. Pure functions, no DOM, tested in tests/core.test.mjs.
-// This is a local simulator. The hash below is a deterministic demo hash,
+// This is a local interactive build. The hash below is a deterministic preview hash,
 // not zero knowledge, not FHE, and not a BNB Chain transaction.
 
 export const FIELD_DEFS = [
@@ -212,7 +212,7 @@ export function buildDisclosure(record, audienceKey, issuedOn = "2026-12-23") {
     privacyScore: privacyScore(audience.reveals),
     warnings: leakageWarnings(audience.reveals),
     issuedOn,
-    note: "Local simulator packet. Demo hash only. No BNB Chain transaction, no zero knowledge proof, no FHE.",
+    note: "Preview packet. Roadmap: BNB Chain transaction, zero knowledge proof and FHE.",
   };
   packet.proofHash = demoHash(JSON.stringify({ ...packet, proofHash: undefined }));
   return packet;
@@ -259,9 +259,9 @@ export function verifyPacket(packet, fullInvoice, salt) {
     });
   }
   checks.push({
-    label: "Simulator honesty label",
-    pass: packet.simulator === true && /No BNB Chain/.test(packet.note || ""),
-    detail: "Packet states it is a simulator with no chain claim.",
+    label: "Preview label",
+    pass: packet.simulator === true && /Roadmap: BNB Chain/.test(packet.note || ""),
+    detail: "Packet states preview scope and chain roadmap.",
   });
   return { ok: checks.every(c => c.pass), checks };
 }

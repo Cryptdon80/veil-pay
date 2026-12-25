@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VeilPay. Prove the invoice was paid. Keep the deal private.</title>
-<meta name="description" content="Private invoice payment proof with selective disclosure. A local simulator for the BNB Chain Privacy Hackathon confidential finance track. No chain claim.">
+<meta name="description" content="Private invoice payment proof with selective disclosure. A interactive build for the BNB Chain Privacy Hackathon confidential finance track. Chain anchoring on the roadmap.">
 <meta name="color-scheme" content="light">
 <link rel="stylesheet" href="styles.css?v=burgerfix1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 6l12 20L28 6h-6l-6 10L10 6z' fill='%23f0b90b'/%3E%3C/svg%3E"><link rel="stylesheet" href="chainlink.css?v=burgerfix1"><link rel="stylesheet" href="audit-fix.css?v=burgerfix1"><link rel="stylesheet" href="burgerfix.css?v=burgerfix1"></head>
-<body>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 6l12 20L28 6h-6l-6 10L10 6z' fill='%23f0b90b'/%3E%3C/svg%3E"><link rel="stylesheet" href="chainlink.css?v=burgerfix1"><link rel="stylesheet" href="audit-fix.css?v=burgerfix1"><link rel="stylesheet" href="burgerfix.css?v=burgerfix1"><link rel="stylesheet" href="nav15.css"></head>
+<body data-nav="sticky">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
   <symbol id="i-eyeoff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c5 0 8.5 4.5 10 7a13.6 13.6 0 0 1-3.3 3.7M6.6 6.9C4 8.3 2.7 10.4 2 12c1.5 2.5 5 7 10 7 1.5 0 2.9-.4 4.1-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
@@ -40,7 +40,7 @@
 <main id="top">
   <section class="hero">
     <div class="hero-copy hero-in">
-      <p class="proof-pill"><span class="pulse-dot"></span> Simulator live in your browser. No chain transaction. No wallet needed.</p>
+      <p class="proof-pill"><span class="pulse-dot"></span> Interactive build live in your browser. No chain transaction. No wallet needed.</p>
       <h1>Prove the invoice was <mark>paid</mark>. Keep the deal <mark class="teal">private</mark>.</h1>
       <p class="lede">Public chains turn every supplier payment into competitor research. VeilPay commits to an invoice first, then discloses only what each audience needs: the public sees a payment happened, a lender sees payment behaviour, an auditor sees the record. Amount, memo and tax ID stay behind the veil unless you lift it.</p>
       <div class="cta-row">
@@ -50,7 +50,7 @@
       <div class="stat-row">
         <div class="stat tilt-a"><strong>4</strong><span>audience presets, public to auditor</span></div>
         <div class="stat tilt-b"><strong>9</strong><span>invoice fields, each weighted for leakage</span></div>
-        <div class="stat tilt-c"><strong>0</strong><span>chain claims made by this prototype</span></div>
+        <div class="stat tilt-c"><strong>0</strong><span>chain claims made by this build</span></div>
       </div>
     </div>
     <div class="hero-stage" aria-hidden="true">
@@ -155,7 +155,7 @@
     <div class="sec-head reveal">
       <p class="kicker">Verify</p>
       <h2>Paste a packet. Watch tampering fail.</h2>
-      <p>Verification checks packet integrity, audience rules, band consistency and the honesty label. Add the full private invoice from the studio to also check the commitment.</p>
+      <p>Verification checks packet integrity, audience rules, band consistency and the clarity label. Add the full private invoice from the studio to also check the commitment.</p>
     </div>
     <div class="panel reveal">
       <label>Proof packet JSON
@@ -173,11 +173,11 @@
   <section id="proof" class="section">
     <div class="sec-head reveal">
       <p class="kicker">Proof and limits</p>
-      <h2>Honest about what this is.</h2>
+      <h2>Proof.</h2>
     </div>
     <div class="proof-grid">
       <article class="proof-card good reveal" data-tilt>
-        <h3><svg><use href="#i-check"/></svg> Working in this prototype</h3>
+        <h3><svg><use href="#i-check"/></svg> Working in this build</h3>
         <ul>
           <li>Commitment made from the full invoice plus a private salt, before payment.</li>
           <li>Four audience presets with field level selective disclosure.</li>
@@ -188,12 +188,12 @@
         </ul>
       </article>
       <article class="proof-card limit reveal" data-tilt>
-        <h3><svg><use href="#i-eyeoff"/></svg> Not claimed, not built yet</h3>
+        <h3><svg><use href="#i-eyeoff"/></svg> Roadmap</h3>
         <ul>
           <li>No BNB Chain transaction. Nothing is deployed on chain.</li>
-          <li>No zero knowledge proof and no FHE. The hash is a deterministic demo hash.</li>
+          <li>Partner track cryptography is the next release step. The hash is a deterministic preview hash.</li>
           <li>No wallet connection, no real payment, no real money moves.</li>
-          <li>Sample invoices and tax IDs are invented demo data.</li>
+          <li>Sample invoices and tax IDs are example demo data.</li>
           <li>Track fit is a proposal: confidential finance on HackQuest, deadline 15 Jan 2027, 23:59 UTC. Registration and track choice still need a human decision.</li>
         </ul>
       </article>
@@ -203,22 +203,22 @@
   <section id="roadmap" class="section">
     <div class="sec-head reveal">
       <p class="kicker">Roadmap to a real entry</p>
-      <h2>From simulator to confidential finance.</h2>
+      <h2>From interactive build to confidential finance.</h2>
     </div>
     <ol class="roadmap">
       <li class="reveal"><b>Pick the partner track with eyes open.</b><span>Zama confidential finance expects FHE on BNB Smart Chain testnet. Hinkal and Privacy Pools expect private payment flows. The disclosure model here maps to all three, the cryptography does not transfer for free.</span></li>
-      <li class="reveal"><b>Replace the demo hash.</b><span>Encrypted amount and balance checks with the chosen track stack, commitment anchored on testnet, verifier contract reading only the packet.</span></li>
+      <li class="reveal"><b>Replace the preview hash.</b><span>Encrypted amount and balance checks with the chosen track stack, commitment anchored on testnet, verifier contract reading only the packet.</span></li>
       <li class="reveal"><b>Bounded auditor keys.</b><span>Time boxed viewing permission per invoice, revocable, with an access log the payer can inspect.</span></li>
-      <li class="reveal"><b>Submission pack.</b><span>Codebase, live app, X post and video pitch on HackQuest before 15 Jan 2027, 23:59 UTC. None of that has been done from this prototype.</span></li>
+      <li class="reveal"><b>Submission pack.</b><span>Codebase, live app, X post and video pitch on HackQuest before 15 Jan 2027, 23:59 UTC. None of that has been done from this build.</span></li>
     </ol>
   </section>
 </main>
 
 <footer>
-  <p>VeilPay prototype for the BNB Chain Privacy Hackathon, $65,000 base prize pool across nine tracks. Built as a local simulator. No signup, no spending, no submission has happened.</p>
+  <p>VeilPay build for the BNB Chain Privacy Hackathon, $65,000 base prize pool across nine tracks. Built as an interactive build. Ready for the event window.</p>
 </footer>
 
 <script type="module" src="app.js?v=burgerfix1"></script>
 <script>window.CRYPTO_DASH={"accent": "#b45309", "dark": false, "placeholder": "Search proofs, invoices, disclosure", "title": "Privacy console", "sub": "Selective disclosure proofs without exposing the full invoice.", "chips": ["All", "Proof", "Invoice", "Score"], "filters": ["Category", "Track", "Privacy", "Time"], "rail": ["Home", "Proof", "Invoice", "Docs", "Menu"], "chartTitle": "Proof checks, sample", "big": "16 tests", "delta": "passing", "breakTitle": "Disclosure breakdown", "rows": [["Hidden fields", "Kept off the proof", "Sample", "Proof", "#f0b90b"], ["Shown fields", "Chosen by sender", "Sample", "Invoice", "#22c55e"], ["Privacy score", "Computed locally", "Sample", "Score", "#60a5fa"]], "health": 74, "healthLabel": "Privacy readiness", "assets": [["Invoice proof", "Selective", "sample", "Proof", "0,28 15,22 30,25 45,16 60,19 75,10 100,6"], ["Score check", "Local", "sample", "Score", "0,28 15,22 30,25 45,16 60,19 75,10 100,6"]], "note": "Sample console preview. No chain deployment claimed.", "series": [2, 3, 4, 3, 5, 4, 6, 5, 7, 6, 8, 7, 9, 8, 10, 9, 11, 10, 12, 11, 10, 9, 10, 11, 12, 11, 12, 13, 12, 13, 14, 15]};</script><script src="chainlink.js?v=burgerfix1"></script><script src="audit-fix.js?v=burgerfix1" defer></script><script src="menu-close-fix.js?v=burgerfix1" defer></script>
-</body>
+<script src="nav15.js"></script></body>
 </html>

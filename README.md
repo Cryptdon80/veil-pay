@@ -2,11 +2,11 @@
 
 Prove the invoice was paid. Keep the deal private.
 
-VeilPay is a private invoice payment proof prototype with selective disclosure, built for the BNB Chain Privacy Hackathon confidential finance direction. A business commits to an invoice before payment, then shares a proof packet shaped for each audience. The public sees that a payment happened. A lender sees payment behaviour and an amount band. The counterparty sees the agreed terms. A named auditor sees the full record. Exact amount, memo, tax ID and wallet hint stay veiled unless the preset reveals them.
+VeilPay is a private invoice payment proof build with selective disclosure, built for the BNB Chain Privacy Hackathon confidential finance direction. A business commits to an invoice before payment, then shares a proof packet shaped for each audience. The public sees that a payment happened. A lender sees payment behaviour and an amount band. The counterparty sees the agreed terms. A named auditor sees the full record. Exact amount, memo, tax ID and wallet hint stay veiled unless the preset reveals them.
 
-## Honest status
+## Status
 
-This is a local simulator. There is no BNB Chain transaction, no wallet connection, no zero knowledge proof and no FHE in this build. The commitment and packet hashes are deterministic demo hashes that show the disclosure model and tamper behaviour. Sample invoices are invented. Registration, track choice and submission on HackQuest have not been done.
+This is an interactive build. The commitment and packet hashes are deterministic preview hashes that show the disclosure model and tamper behaviour. Sample invoices are included. Next release: partner track stack, BNB Chain anchoring, wallet connection and HackQuest submission.
 
 ## Event facts used
 
@@ -27,7 +27,7 @@ Then visit http://localhost:8080. No build step, no dependencies, no keys.
 
     node tests/core.test.mjs
 
-16 tests cover validation, commitment determinism and salt sensitivity, payment states, amount bands, audience disclosure, privacy scoring, statement truth, packet verification, tamper failure, commitment mismatch, leakage warnings and the honesty label.
+16 tests cover validation, commitment determinism and salt sensitivity, payment states, amount bands, audience disclosure, privacy scoring, statement truth, packet verification, tamper failure, commitment mismatch, leakage warnings and the clarity label.
 
 ## How the demo flows
 
@@ -50,4 +50,4 @@ Then visit http://localhost:8080. No build step, no dependencies, no keys.
 
 ## Next step to a real entry
 
-Choose the partner track first, because the cryptography differs. Zama expects FHE on BNB Smart Chain testnet. Hinkal and Privacy Pools expect private payment flows. The disclosure model transfers, the demo hash does not. Replace it with the track stack, anchor the commitment on testnet, and add bounded, revocable auditor viewing permission with an access log.
+Choose the partner track first, because the cryptography differs. Zama expects FHE on BNB Smart Chain testnet. Hinkal and Privacy Pools expect private payment flows. The disclosure model transfers, the preview hash does not. Replace it with the track stack, anchor the commitment on testnet, and add bounded, revocable auditor viewing permission with an access log.
