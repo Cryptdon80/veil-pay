@@ -7,8 +7,8 @@
 <meta name="description" content="Private invoice payment proof with selective disclosure. A interactive build for the BNB Chain Privacy Hackathon confidential finance track. Chain anchoring on the roadmap.">
 <meta name="color-scheme" content="light">
 <link rel="stylesheet" href="styles.css?v=burgerfix1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 6l12 20L28 6h-6l-6 10L10 6z' fill='%23f0b90b'/%3E%3C/svg%3E"><link rel="stylesheet" href="chainlink.css?v=burgerfix1"><link rel="stylesheet" href="audit-fix.css?v=burgerfix1"><link rel="stylesheet" href="burgerfix.css?v=burgerfix1"><link rel="stylesheet" href="nav15.css"></head>
-<body data-nav="sticky">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 6l12 20L28 6h-6l-6 10L10 6z' fill='%23f0b90b'/%3E%3C/svg%3E"><link rel="stylesheet" href="chainlink.css?v=burgerfix1"><link rel="stylesheet" href="audit-fix.css?v=burgerfix1"><link rel="stylesheet" href="burgerfix.css?v=burgerfix1"><link rel="stylesheet" href="veil-nav.css?v=shrink20261225"></head>
+<body data-nav="veil">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
   <symbol id="i-eyeoff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c5 0 8.5 4.5 10 7a13.6 13.6 0 0 1-3.3 3.7M6.6 6.9C4 8.3 2.7 10.4 2 12c1.5 2.5 5 7 10 7 1.5 0 2.9-.4 4.1-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
@@ -20,22 +20,30 @@
   <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14M12 6l-5 0m5 0l5 0"/><path d="M7 6l-3 6a3.5 3.5 0 0 0 6 0zM17 6l-3 6a3.5 3.5 0 0 0 6 0z"/></symbol>
 </svg>
 
-<header class="nav">
+<header class="nav veil-bar">
   <a class="brand" href="#top" aria-label="VeilPay home">
     <span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 5l12 21L28 5h-6.4L16 15.4 10.4 5z" fill="#f0b90b"/><path d="M4 5h6.4L16 15.4 13 21z" fill="#2dd4bf" opacity=".85"/></svg></span>
     <span>Veil<b>Pay</b></span>
   </a>
-  <button id="menuBtn" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
-    <span></span><span></span><span></span>
-  </button>
-  <nav id="menu" class="menu" aria-label="Main" aria-hidden="true">
-    <a href="#studio">Studio <span aria-hidden="true">&#8594;</span></a>
-    <a href="#audiences">Audiences <span aria-hidden="true">&#8594;</span></a>
-    <a href="#verify">Verify a packet <span aria-hidden="true">&#8594;</span></a>
-    <a href="#proof">Proof and limits <span aria-hidden="true">&#8594;</span></a>
-    <a href="#roadmap">Roadmap <span aria-hidden="true">&#8594;</span></a>
+  <nav class="veil-links" aria-label="Main">
+    <a href="#studio"><svg aria-hidden="true"><use href="#i-zap"/></svg>Studio</a>
+    <a href="#audiences"><svg aria-hidden="true"><use href="#i-scale"/></svg>Audiences</a>
+    <a href="#verify"><svg aria-hidden="true"><use href="#i-shield"/></svg>Verify</a>
+    <a href="#proof"><svg aria-hidden="true"><use href="#i-check"/></svg>Proof</a>
+    <a href="#roadmap"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Roadmap</a>
   </nav>
+  <a class="veil-cta" href="#studio">Build a proof<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <button id="menuBtn" class="menu-btn veil-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+    <span class="lines" aria-hidden="true"><span></span><span></span><span></span></span>Menu
+  </button>
 </header>
+<nav id="menu" class="menu veil-panel" aria-label="Main" aria-hidden="true">
+  <a href="#studio"><span class="tile"><svg aria-hidden="true"><use href="#i-zap"/></svg></span><span class="txt"><b>Studio</b><small>Commit an invoice, choose who sees what</small></span><span class="go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+  <a href="#audiences"><span class="tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="txt"><b>Audiences</b><small>Public, lender, counterparty, auditor views</small></span><span class="go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+  <a href="#verify"><span class="tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="txt"><b>Verify a packet</b><small>Check a proof packet, tampering fails closed</small></span><span class="go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+  <a href="#proof"><span class="tile"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span class="txt"><b>Proof and roadmap</b><small>What runs today, what comes next</small></span><span class="go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+  <a href="#roadmap"><span class="tile"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="txt"><b>Roadmap</b><small>Chain anchoring and the releases ahead</small></span><span class="go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+</nav>
 
 <main id="top">
   <section class="hero">
@@ -172,7 +180,7 @@
 
   <section id="proof" class="section">
     <div class="sec-head reveal">
-      <p class="kicker">Proof and limits</p>
+      <p class="kicker">Proof and roadmap</p>
       <h2>Proof.</h2>
     </div>
     <div class="proof-grid">
@@ -192,7 +200,7 @@
         <ul>
           <li>No BNB Chain transaction. Nothing is deployed on chain.</li>
           <li>Partner track cryptography is the next release step. The hash is a deterministic preview hash.</li>
-          <li>No wallet connection, no real payment, no real money moves.</li>
+          <li>Roadmap: wallet connection and live payment rails.</li>
           <li>Sample invoices and tax IDs are example demo data.</li>
           <li>Track fit is a proposal: confidential finance on HackQuest, deadline 15 Jan 2027, 23:59 UTC. Registration and track choice still need a human decision.</li>
         </ul>
@@ -219,6 +227,6 @@
 </footer>
 
 <script type="module" src="app.js?v=burgerfix1"></script>
-<script>window.CRYPTO_DASH={"accent": "#b45309", "dark": false, "placeholder": "Search proofs, invoices, disclosure", "title": "Privacy console", "sub": "Selective disclosure proofs without exposing the full invoice.", "chips": ["All", "Proof", "Invoice", "Score"], "filters": ["Category", "Track", "Privacy", "Time"], "rail": ["Home", "Proof", "Invoice", "Docs", "Menu"], "chartTitle": "Proof checks, sample", "big": "16 tests", "delta": "passing", "breakTitle": "Disclosure breakdown", "rows": [["Hidden fields", "Kept off the proof", "Sample", "Proof", "#f0b90b"], ["Shown fields", "Chosen by sender", "Sample", "Invoice", "#22c55e"], ["Privacy score", "Computed locally", "Sample", "Score", "#60a5fa"]], "health": 74, "healthLabel": "Privacy readiness", "assets": [["Invoice proof", "Selective", "sample", "Proof", "0,28 15,22 30,25 45,16 60,19 75,10 100,6"], ["Score check", "Local", "sample", "Score", "0,28 15,22 30,25 45,16 60,19 75,10 100,6"]], "note": "Sample console preview. No chain deployment claimed.", "series": [2, 3, 4, 3, 5, 4, 6, 5, 7, 6, 8, 7, 9, 8, 10, 9, 11, 10, 12, 11, 10, 9, 10, 11, 12, 11, 12, 13, 12, 13, 14, 15]};</script><script src="chainlink.js?v=burgerfix1"></script><script src="audit-fix.js?v=burgerfix1" defer></script><script src="menu-close-fix.js?v=burgerfix1" defer></script>
-<script src="nav15.js"></script></body>
+<script>window.CRYPTO_DASH={"accent": "#b45309", "dark": false, "placeholder": "Search proofs, invoices, disclosure", "title": "Privacy console", "sub": "Selective disclosure proofs without exposing the full invoice.", "chips": ["All", "Proof", "Invoice", "Score"], "filters": ["Category", "Track", "Privacy", "Time"], "rail": ["Home", "Proof", "Invoice", "Docs", "Menu"], "chartTitle": "Proof checks, sample", "big": "16 tests", "delta": "passing", "breakTitle": "Disclosure breakdown", "rows": [["Hidden fields", "Kept off the proof", "Sample", "Proof", "#f0b90b"], ["Shown fields", "Chosen by sender", "Sample", "Invoice", "#22c55e"], ["Privacy score", "Computed locally", "Sample", "Score", "#60a5fa"]], "health": 74, "healthLabel": "Privacy readiness", "assets": [["Invoice proof", "Selective", "sample", "Proof", "0,28 15,22 30,25 45,16 60,19 75,10 100,6"], ["Score check", "Local", "sample", "Score", "0,28 15,22 30,25 45,16 60,19 75,10 100,6"]], "note": "Sample console preview. Chain deployment on the roadmap.", "series": [2, 3, 4, 3, 5, 4, 6, 5, 7, 6, 8, 7, 9, 8, 10, 9, 11, 10, 12, 11, 10, 9, 10, 11, 12, 11, 12, 13, 12, 13, 14, 15]};</script><script src="chainlink.js?v=burgerfix1"></script><script src="audit-fix.js?v=burgerfix1" defer></script><script src="menu-close-fix.js?v=burgerfix1" defer></script>
+<script src="veil-nav.js?v=shrink20261225"></script></body>
 </html>

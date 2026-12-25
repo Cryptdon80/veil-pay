@@ -3,5 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node tests/core.test.mjs" }
+  "scripts": {
+    "test": "node tests/core.test.mjs && node tests/nav.test.mjs"
+  }
 }

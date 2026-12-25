@@ -1,0 +1,140 @@
+/* VeilPay shrinking nav, 25 Dec 2026.
+   DoN reference: shrinking navigation on scroll. One full width
+   editorial bar, brand cell left with a vertical divider, links
+   right, tall at the top and shrinking as you scroll, following
+   deep down the page. VeilPay navy, cream, teal and gold fintech
+   colours. No two row header, no sidebar, no dual row, nothing
+   cut off. Hero, word stack, 3D rings, tilt card, chips and all
+   features untouched. */
+:root{--veil-h:88px}
+html,body{overflow-x:clip!important}
+body{padding-top:88px}
+section[id],main[id]{scroll-margin-top:76px}
+header.nav.veil-bar{
+  position:fixed!important;top:0!important;left:0;right:0;z-index:1000!important;
+  height:88px;max-width:none;margin:0;padding:0;
+  display:flex;align-items:stretch;gap:0;
+  background:linear-gradient(92deg,#0a1424 0%,#10233b 58%,#0d2b2e 100%);
+  border-bottom:1px solid rgba(240,185,11,.45);
+  box-shadow:0 14px 38px rgba(10,20,36,.28);
+  transition:height .38s cubic-bezier(.22,1,.36,1),box-shadow .38s ease,background .38s ease;
+}
+header.nav.veil-bar.scrolled{
+  height:58px;
+  background:linear-gradient(92deg,rgba(10,20,36,.97),rgba(16,35,59,.97) 58%,rgba(13,43,46,.97));
+  -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+  box-shadow:0 18px 44px rgba(10,20,36,.40);
+}
+.veil-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;
+  background:linear-gradient(92deg,#2dd4bf,#f0b90b);pointer-events:none}
+.veil-bar .brand{
+  flex:0 0 auto;display:flex;align-items:center;gap:.65rem;
+  padding:0 clamp(1rem,3vw,2.2rem);
+  border-right:1px solid rgba(255,253,247,.20);
+  color:#fffdf7;text-decoration:none;font-size:1.32rem;font-weight:750;letter-spacing:.01em;
+  transition:font-size .38s cubic-bezier(.22,1,.36,1),padding .38s ease;
+}
+.veil-bar.scrolled .brand{font-size:1.08rem}
+.veil-bar .brand b{color:#f0b90b}
+.veil-bar .brand .logo{
+  width:42px;height:42px;display:grid;place-items:center;flex:none;
+  background:linear-gradient(145deg,rgba(255,253,247,.14),rgba(240,185,11,.20));
+  border:1px solid rgba(255,253,247,.22);border-radius:12px;
+  transition:width .38s cubic-bezier(.22,1,.36,1),height .38s cubic-bezier(.22,1,.36,1),border-radius .38s ease;
+}
+.veil-bar.scrolled .brand .logo{width:32px;height:32px;border-radius:9px}
+.veil-bar .brand .logo svg{width:26px;height:26px;transition:width .38s ease,height .38s ease}
+.veil-bar.scrolled .brand .logo svg{width:20px;height:20px}
+.veil-links{display:flex;align-items:center;gap:.1rem;margin-left:auto;padding-right:.6rem}
+.veil-links a{
+  position:relative;display:inline-flex;align-items:center;gap:.42rem;
+  padding:.6rem .82rem;border-radius:999px;
+  font-weight:650;font-size:.92rem;letter-spacing:.04em;text-transform:uppercase;
+  color:rgba(255,253,247,.86);text-decoration:none;white-space:nowrap;
+  transition:background .2s ease,color .2s ease,padding .38s ease,font-size .38s ease;
+}
+.veil-bar.scrolled .veil-links a{padding:.42rem .7rem;font-size:.84rem}
+.veil-links a svg{width:15px;height:15px;color:#2dd4bf;transition:transform .25s ease,color .2s ease}
+.veil-links a:hover{background:rgba(45,212,191,.16);color:#fffdf7}
+.veil-links a:hover svg{transform:translateY(-1px) scale(1.14)}
+.veil-links a.active{color:#f0b90b;background:rgba(240,185,11,.14)}
+.veil-links a.active svg{color:#f0b90b}
+.veil-links a.active::after{content:"";position:absolute;left:22%;right:22%;bottom:2px;height:2px;
+  border-radius:2px;background:linear-gradient(92deg,#2dd4bf,#f0b90b)}
+.veil-cta{
+  flex:0 0 auto;align-self:center;display:inline-flex;align-items:center;gap:.45rem;
+  margin-right:clamp(1rem,3vw,2.2rem);padding:.72rem 1.2rem;border-radius:999px;text-decoration:none;
+  font-weight:800;font-size:.94rem;color:#231a02;
+  background:linear-gradient(92deg,#f0b90b,#ffd34d);
+  box-shadow:0 10px 26px rgba(240,185,11,.34);
+  transition:transform .2s ease,box-shadow .2s ease,padding .38s ease,font-size .38s ease;
+}
+.veil-bar.scrolled .veil-cta{padding:.5rem 1rem;font-size:.88rem}
+.veil-cta svg{width:16px;height:16px}
+.veil-cta:hover{transform:translateY(-1px);box-shadow:0 14px 32px rgba(240,185,11,.44)}
+header.veil-bar #menuBtn.veil-menu-btn{
+  display:none;flex:0 0 auto!important;width:auto!important;min-width:0!important;
+  height:auto!important;margin-left:auto!important;align-self:stretch;
+  align-items:center;gap:.55rem;padding:0 1.15rem;
+  border:0;border-left:1px solid rgba(255,253,247,.20);border-radius:0;cursor:pointer;
+  background:transparent;color:#fffdf7;font:inherit;font-weight:700;font-size:.95rem;
+  letter-spacing:.04em;text-transform:uppercase;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.veil-menu-btn .lines{display:grid;gap:4px;width:auto;height:auto;background:none}
+.veil-menu-btn .lines span{display:block;width:18px;height:2px;border-radius:2px;background:#2dd4bf;
+  transition:transform .3s ease,opacity .3s ease}
+header.veil-bar #menuBtn.veil-menu-btn.open .lines span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+header.veil-bar #menuBtn.veil-menu-btn.open .lines span:nth-child(2){opacity:0}
+header.veil-bar #menuBtn.veil-menu-btn.open .lines span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+#menu.veil-panel{
+  position:fixed!important;top:var(--veil-h)!important;left:0!important;right:0!important;
+  width:auto!important;min-width:0!important;min-height:0!important;
+  max-width:none;margin:0;max-height:calc(100dvh - var(--veil-h))!important;overflow-y:auto!important;
+  z-index:999!important;box-sizing:border-box!important;
+  background:linear-gradient(168deg,#0a1424,#10233b 62%,#0d2b2e);
+  border-bottom:1px solid rgba(240,185,11,.5);border-radius:0 0 22px 22px;padding:.65rem .8rem .9rem;
+  box-shadow:0 34px 74px rgba(10,20,36,.46);
+  opacity:0;visibility:hidden;transform:translateY(-12px);pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease,visibility .25s,top .38s cubic-bezier(.22,1,.36,1);
+}
+#menu.veil-panel.open{opacity:1;visibility:visible!important;transform:none;pointer-events:auto!important}
+.veil-panel a{
+  display:flex;align-items:center;gap:.85rem;min-height:56px;
+  padding:.72rem .8rem;border-radius:15px;text-decoration:none;color:#fffdf7;
+  transition:background .2s ease;
+}
+.veil-panel a:hover,.veil-panel a.active{background:rgba(45,212,191,.15)}
+.veil-panel a.active .txt b{color:#f0b90b}
+.veil-panel .tile{
+  flex:0 0 auto;width:42px;height:42px;display:grid;place-items:center;border-radius:13px;
+  background:linear-gradient(145deg,rgba(45,212,191,.30),rgba(240,185,11,.30));
+  border:1px solid rgba(45,212,191,.4);color:#5eead4;
+}
+.veil-panel .tile svg{width:20px;height:20px}
+.veil-panel .txt{display:grid;gap:.05rem}
+.veil-panel .txt b{font-size:1.02rem;line-height:1.25}
+.veil-panel .txt small{color:rgba(255,253,247,.68);font-size:.86rem;line-height:1.35}
+.veil-panel .go{margin-left:auto;color:#f0b90b}
+.veil-panel .go svg{width:18px;height:18px}
+@media (max-width:900px){
+  :root{--veil-h:72px}
+  body{padding-top:72px}
+  section[id],main[id]{scroll-margin-top:68px}
+  header.nav.veil-bar{height:72px}
+  header.nav.veil-bar.scrolled{height:54px}
+  .veil-links,.veil-cta{display:none}
+  header.veil-bar #menuBtn.veil-menu-btn{display:inline-flex}
+  .veil-bar .brand{font-size:1.18rem;padding:0 1rem}
+  .veil-bar.scrolled .brand{font-size:1.02rem}
+  .veil-bar .brand .logo{width:38px;height:38px}
+  .veil-bar.scrolled .brand .logo{width:30px;height:30px}
+}
+@media (prefers-reduced-motion:reduce){
+  header.nav.veil-bar,.veil-bar .brand,.veil-bar .brand .logo,.veil-links a,.veil-cta,
+  .veil-menu-btn .lines span,#menu.veil-panel{transition:none}
+}
+/* Guard against legacy .menu-btn span rules rotating the lines box */
+header.veil-bar #menuBtn.veil-menu-btn .lines{transform:none!important;opacity:1!important;width:auto;height:auto;background:none}
+.veil-panel .txt{color:#fffdf7}
+.veil-panel a.active .txt b{color:#f0b90b}

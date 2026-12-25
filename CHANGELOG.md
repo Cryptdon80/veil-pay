@@ -21,3 +21,9 @@
 
 ## 2026-12-24 burgerfix
 Removed duplicate injected burger and panel, restored one 42px burger, panel opens on current screen, links close and land, aria syncs.
+
+## 2026-12-25 nav fix
+Banned two row dark header removed. Single floating glass bar in cream, teal and gold: brand left, icon links centre and Build a proof on desktop, Menu pill on mobile opening a card under the bar. Bar follows scroll, every link lands below it and closes the panel, single active link. Hero, 3D rings, tilt card and features preserved.
+
+## 2026-12-25 shrinking nav
+Per DoN reference, shrinking navigation on scroll: one full width navy editorial bar, VeilPay brand cell left with vertical divider, small caps icon links and gold Build a proof right, tall 88px at the top shrinking to 58px on scroll (72px to 54px mobile), gold progress hairline, mobile Menu cell opens a navy sheet under the bar. Replaces the floating glass bar and the banned two row header. Hero, 3D rings, tilt card and features preserved.
