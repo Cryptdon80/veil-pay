@@ -1,0 +1,21 @@
+name: Deploy contrast 20261226
+on:
+  push:
+    paths:
+      - 'veilpay-verdict-20261226.zip'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack zip at root
+        run: |
+          unzip -o veilpay-verdict-20261226.zip
+          rm -f veilpay-verdict-20261226.zip
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Deploy contrast fix 20261226' || exit 0
+          git push
