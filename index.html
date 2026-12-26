@@ -7,7 +7,7 @@
 <meta name="description" content="Private invoice payment proof with selective disclosure. Selective disclosure for the BNB Chain Privacy Hackathon confidential finance track, with chain anchoring in the next release.">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="styles.css?v=burgerfix1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 6l12 20L28 6h-6l-6 10L10 6z' fill='%23f0b90b'/%3E%3C/svg%3E"><link rel="stylesheet" href="chainlink.css?v=burgerfix1"><link rel="stylesheet" href="audit-fix.css?v=burgerfix1"><link rel="stylesheet" href="burgerfix.css?v=burgerfix1"><link rel="stylesheet" href="veil-nav.css?v=improve20261225"><link rel="stylesheet" href="plus.css?v=improve20261225"></head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 6l12 20L28 6h-6l-6 10L10 6z' fill='%23f0b90b'/%3E%3C/svg%3E"><link rel="stylesheet" href="chainlink.css?v=burgerfix1"><link rel="stylesheet" href="audit-fix.css?v=burgerfix1"><link rel="stylesheet" href="burgerfix.css?v=burgerfix1"><link rel="stylesheet" href="veil-nav.css?v=improve20261225"><link rel="stylesheet" href="plus.css?v=improve20261225"><link rel="stylesheet" href="elite.css?v=optimiser20261226"></head>
 <body data-nav="veil">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
@@ -32,6 +32,8 @@
     <a href="#audiences"><svg aria-hidden="true"><use href="#i-scale"/></svg>Audiences</a>
     <a href="#verify"><svg aria-hidden="true"><use href="#i-shield"/></svg>Verify</a>
     <a href="#desk"><svg aria-hidden="true"><use href="#i-scale"/></svg>Desk</a>
+    <a href="#optimiser"><svg aria-hidden="true"><use href="#i-eyeoff"/></svg>Optimiser</a>
+    <a href="#passport"><svg aria-hidden="true"><use href="#i-file"/></svg>Passport</a>
     <a href="#proof"><svg aria-hidden="true"><use href="#i-check"/></svg>Proof</a>
     <a href="#roadmap"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Roadmap</a>
   </nav>
@@ -46,6 +48,8 @@
   <a href="#audiences"><span class="tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="txt"><b>Audiences</b><small>Public, lender, counterparty, auditor views</small></span><span class="go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
   <a href="#verify"><span class="tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="txt"><b>Verify a packet</b><small>Check a proof packet, tampering fails closed</small></span><span class="go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
   <a href="#desk"><span class="tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="txt"><b>Proof desk</b><small>Optimiser, scorecard, grants, milestones</small></span><span class="go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+  <a href="#optimiser"><span class="tile"><svg aria-hidden="true"><use href="#i-eyeoff"/></svg></span><span class="txt"><b>Disclosure optimiser</b><small>Audience plus purpose, minimum field set</small></span><span class="go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+  <a href="#passport"><span class="tile"><svg aria-hidden="true"><use href="#i-file"/></svg></span><span class="txt"><b>Packet Passport</b><small>Four doors, union check, verify flow</small></span><span class="go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
   <a href="#proof"><span class="tile"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span class="txt"><b>Proof and roadmap</b><small>What runs today, what comes next</small></span><span class="go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
   <a href="#roadmap"><span class="tile"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="txt"><b>Roadmap</b><small>Chain anchoring and the releases ahead</small></span><span class="go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
 </nav>
@@ -78,7 +82,11 @@
         <div class="vc-row depth-1"><span>Paid on time</span><b>Yes, before due date</b></div>
         <div class="vc-foot depth-2"><svg><use href="#i-lock"/></svg> commitment <code>vp_9f2c...a41d</code></div>
       </div>
-      <div class="chip floaty" style="top:1%;right:2%"><svg><use href="#i-eyeoff"/></svg> Memo hidden</div>
+      <div class="doorOrbit" aria-hidden="true">
+<span class="doorChip dPublic">Public</span><span class="doorChip dLender">Lender</span>
+<span class="doorChip dCounter">Counterparty</span><span class="doorChip dAuditor">Auditor</span>
+</div><div class="passportSeal" aria-hidden="true"><svg><use href="#i-shield"/></svg><span>Passport<br>sealed</span></div>
+<div class="chip floaty" style="top:1%;right:2%"><svg><use href="#i-eyeoff"/></svg> Memo hidden</div>
       <div class="chip floaty d1" style="bottom:14%;left:0"><svg><use href="#i-shield"/></svg> Tamper check passes</div>
       <div class="chip floaty d2" style="bottom:2%;right:10%"><svg><use href="#i-scale"/></svg> Lender view, no book handed over</div>
     </div>
@@ -229,7 +237,73 @@
     </div>
   </section>
 
-  <section id="proof" class="section">
+
+  <section id="optimiser" class="section">
+    <div class="sec-head reveal">
+      <p class="kicker">Signature mechanism</p>
+      <h2>Disclosure optimiser. Minimum fields, priced.</h2>
+      <p>Pick an audience and a purpose. The optimiser recommends the minimum field set that purpose needs, shows the privacy score before and after trimming the preset, and checks what leaks if the same reader also holds another door. Issue the trimmed set as a passport packet and verify it below.</p>
+    </div>
+    <article class="passportCard optimiserCard">
+      <div class="optimiserControls">
+        <label>Audience<select id="optAudience">
+          <option value="public">Public</option>
+          <option value="lender" selected>Lender</option>
+          <option value="counterparty">Counterparty</option>
+          <option value="auditor">Auditor</option>
+        </select></label>
+        <label>Purpose<select id="optPurpose"></select></label>
+        <label>Reader may also hold<select id="optAlso">
+          <option value="public" selected>Public packet</option>
+          <option value="lender">Lender packet</option>
+          <option value="counterparty">Counterparty packet</option>
+          <option value="auditor">Auditor packet</option>
+        </select></label>
+      </div>
+      <div id="optPlan" role="status" aria-live="polite"></div>
+      <div class="btn-row">
+        <button type="button" id="optIssueBtn" class="btn primary small">Issue minimum passport packet</button>
+        <a class="btn ghost small" href="#passport">Verify it in Packet Passport</a>
+      </div>
+      <p id="optMsg" class="state-line" role="status"></p>
+    </article>
+  </section>
+
+  <section id="passport" class="section">
+    <div class="sec-head reveal">
+      <p class="kicker">Signature mechanism</p>
+      <h2>Packet Passport. One packet, four doors.</h2>
+      <p>Selective disclosure usually stops at one audience. VeilPay stamps each packet with a passport: audience door, exact field set and expiry sealed into a digest. Then the union check answers the question nobody asks before sending: what does one reader learn by holding two of your packets at once?</p>
+    </div>
+    <div id="doorsOut" aria-live="polite"></div>
+    <div class="passportGrid">
+      <article class="passportCard"><h3><svg aria-hidden="true"><use href="#i-file"/></svg> Issue and verify a passport packet</h3>
+        <p>Uses the studio invoice above. Issue, verify, then tamper and watch verification fail closed.</p>
+        <label>Audience door<select id="passportAudience"><option value="public">Public</option><option value="lender" selected>Lender</option><option value="counterparty">Counterparty</option><option value="auditor">Auditor</option></select></label>
+        <div class="btn-row"><button type="button" id="passportIssueBtn" class="btn primary small">Issue passport packet</button>
+        <button type="button" id="passportVerifyBtn" class="btn gold small">Verify passport</button>
+        <button type="button" id="passportTamperBtn" class="btn danger small">Tamper and test</button></div>
+        <p id="passportMsg" class="state-line" role="status"></p>
+        <label>Packet JSON<textarea id="passportText" spellcheck="false" placeholder="Issue a packet, or paste one here to verify"></textarea></label>
+        <ul id="passportChecks" class="passportChecks" aria-live="polite"></ul>
+      </article>
+      <article class="passportCard"><h3><svg aria-hidden="true"><use href="#i-eyeoff"/></svg> Union check, before you send</h3>
+        <p>Tick the doors one reader might hold together. The desk combines the packets and prices the leak in privacy points.</p>
+        <div class="unionDoors">
+          <label><input type="checkbox" class="unionDoor" value="public" checked> Public</label>
+          <label><input type="checkbox" class="unionDoor" value="lender" checked> Lender</label>
+          <label><input type="checkbox" class="unionDoor" value="counterparty"> Counterparty</label>
+          <label><input type="checkbox" class="unionDoor" value="auditor"> Auditor</label>
+        </div>
+        <button type="button" id="unionBtn" class="btn primary small">Run union check</button>
+        <div id="unionOut" role="status"></div>
+        <h3 style="margin-top:1.4rem"><svg aria-hidden="true"><use href="#i-arrow"/></svg> BNB privacy proof roadmap</h3>
+        <ul class="bnbRoad" id="bnbRoadmapList"></ul>
+      </article>
+    </div>
+  </section>
+
+<section id="proof" class="section">
     <div class="sec-head reveal">
       <p class="kicker">Proof and roadmap</p>
       <h2>Proof.</h2>
@@ -279,5 +353,5 @@
 
 <script type="module" src="app.js?v=improve20261225"></script>
 <script src="chainlink.js?v=improve20261225"></script><script src="audit-fix.js?v=burgerfix1" defer></script><script src="menu-close-fix.js?v=burgerfix1" defer></script>
-<script src="veil-nav.js?v=improve20261225"></script><script type="module" src="plus.js?v=improve20261225"></script></body>
+<script src="veil-nav.js?v=improve20261225"></script><script type="module" src="plus.js?v=improve20261225"></script><script type="module" src="elite.js?v=optimiser20261226"></script></body>
 </html>

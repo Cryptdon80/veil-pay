@@ -4,6 +4,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/core.test.mjs && node tests/nav.test.mjs && node tests/desk.test.mjs"
+    "test": "node tests/core.test.mjs && node tests/nav.test.mjs && node tests/desk.test.mjs && node --test tests/elite.test.mjs"
   }
 }

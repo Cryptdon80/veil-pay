@@ -33,3 +33,9 @@ Per DoN reference, shrinking navigation on scroll: one full width navy editorial
 
 ## 2026-12-25 night improve
 Theme switch before the Menu cell with readable dark mode, mobile first screen compacted so the 3D veiled card shows without scrolling, proof and roadmap copy refreshed across page, packet and docs, dead console data removed, desk added to scroll spy, grant scope shown with field labels.
+
+## Elite 2026-12-26
+- Packet Passport signature mechanism: audience door, field set and expiry sealed into a digest, verify flow with pass and fail checks, tamper test fails closed.
+- Four doors matrix: every field against public, lender, counterparty and auditor with privacy scores.
+- Union check: what one reader learns by holding two or more audience packets, priced in privacy points with named leak risks.
+- BNB privacy proof roadmap on the page, deadline 15 Jan 2027.
