@@ -33,3 +33,5 @@ $("tamperVerdictBtn")?.addEventListener("click", () => {
   $("tamperOut").innerHTML = `<p>Clean packet verifies: <b>${t.cleanVerifies}</b>. Tampered packet verifies: <b>${t.tamperedVerifies}</b>. Union of public plus lender doors safe to send: <b>${u.safeToSend}</b>, score ${u.unionScore}.</p>`;
 });
 render();
+
+document.addEventListener("click", (e) => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const ov = a.closest('.bold-overlay,.nav-panel,.menu-overlay,[class*="overlay"]'); if (!ov) return; const c = ov.querySelector('button'); if (c) c.click(); ov.classList.remove('open','active','show'); document.body.classList.remove('nav-open','menu-open'); document.body.style.overflow = ''; const t = document.querySelector('.nav-toggle,.menu-toggle,[aria-label="Menu"]'); if (t) t.setAttribute('aria-expanded', 'false'); });
