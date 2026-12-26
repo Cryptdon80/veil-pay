@@ -5,3 +5,43 @@
 .mono{font-family:ui-monospace,monospace;word-break:break-all}
 html[data-theme="dark"] .verdict-card{background:#121a2a;color:#f2f5fb;border-color:#2a3852}
 @media (max-width:640px){.verdict-grid{grid-template-columns:1fr}}
+
+/* Contrast repair 26 Dec IMG_1715: --ink is the cream page surface,
+   never text. Solid cards, navy text in light, white text in dark,
+   gold pills carry dark text, no translucent shadow wash. */
+.verdict-card{background:#ffffff;color:#10233b;border-color:rgba(16,35,59,.22);box-shadow:0 18px 40px rgba(16,35,59,.10)}
+.verdict-card h3,.verdict-card p,.verdict-card li,.verdict-card b,.verdict-card span{color:#10233b}
+.verdict-card .mono{color:#334155}
+.verdict-seal b,.verdict-seal span{background:#f0b90b;border-color:#8a6108;color:#1a1402;font-weight:800}
+.verdict-card a{color:#0b5f57;font-weight:750}
+html[data-theme="dark"] .verdict-card{background:#12253f;color:#ffffff;border-color:rgba(255,253,247,.28);box-shadow:0 18px 40px rgba(0,0,0,.38)}
+html[data-theme="dark"] .verdict-card h3,html[data-theme="dark"] .verdict-card p,html[data-theme="dark"] .verdict-card li,html[data-theme="dark"] .verdict-card .mono{color:#ffffff}
+html[data-theme="dark"] .verdict-seal b,html[data-theme="dark"] .verdict-seal span{background:#f0b90b;color:#1a1402;border-color:#ffd34d}
+html[data-theme="dark"] .verdict-card a{color:#5eead4}
+/* Every card surface solid in both themes */
+.panel,.stat,.audience-card,.proof-card,.roadmap li,.passportCard,.bnbRoad li,.desk-card,.doorCard,.scoreShift .scoreBox,.passportCheck,.optUnion,.veil-tile{background:#ffffff;color:#10233b}
+.desk-card p,.desk-note,.desk-row small{color:#3f5269}
+.desk-out,.desk-card h3,.desk-card label{color:#10233b}
+.opt-checks label{background:#eef2f7;color:#10233b}
+.bnb-links a{color:#0b5f57}
+.bnb-flow li{background:#fff3cf;color:#10233b}
+input,select,textarea,.passportCard select,.passportCard textarea,.desk-card select,.desk-card input[type=number],.desk-card input[type=date]{background:#ffffff;color:#10233b;border-color:rgba(16,35,59,.35)}
+input::placeholder,textarea::placeholder{color:#52657c;opacity:1}
+.doorsTable th,.doorsTable td{color:#10233b}
+.doorsTable td.shown{color:#0b5f57}
+.doorsTable td.veiled{color:#4338a8}
+html[data-theme="dark"] .panel,html[data-theme="dark"] .stat,html[data-theme="dark"] .audience-card,html[data-theme="dark"] .proof-card,html[data-theme="dark"] .roadmap li,html[data-theme="dark"] .passportCard,html[data-theme="dark"] .bnbRoad li,html[data-theme="dark"] .desk-card,html[data-theme="dark"] .doorCard,html[data-theme="dark"] .scoreShift .scoreBox,html[data-theme="dark"] .passportCheck,html[data-theme="dark"] .optUnion,html[data-theme="dark"] .veil-tile{background:#12253f;color:#ffffff}
+html[data-theme="dark"] .desk-card p,html[data-theme="dark"] .desk-note,html[data-theme="dark"] .desk-row small,html[data-theme="dark"] .passportCard p,html[data-theme="dark"] .doorCard small,html[data-theme="dark"] .doorCard span,html[data-theme="dark"] .bnbRoad span,html[data-theme="dark"] .passportCheck span,html[data-theme="dark"] .keptWhy span,html[data-theme="dark"] .fieldChips small{color:#cbd8e6}
+html[data-theme="dark"] .desk-out,html[data-theme="dark"] .desk-card h3,html[data-theme="dark"] .desk-card label,html[data-theme="dark"] .doorsTable th,html[data-theme="dark"] .doorsTable td{color:#ffffff}
+html[data-theme="dark"] .doorsTable td.shown{color:#5eead4}
+html[data-theme="dark"] .doorsTable td.veiled{color:#c4b5fd}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea,html[data-theme="dark"] .passportCard select,html[data-theme="dark"] .passportCard textarea,html[data-theme="dark"] .desk-card select,html[data-theme="dark"] .desk-card input[type=number],html[data-theme="dark"] .desk-card input[type=date]{background:#0b1a2c;color:#ffffff;border-color:rgba(255,253,247,.38)}
+html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#aebfd2;opacity:1}
+html[data-theme="dark"] .opt-checks label{background:#0b1a2c;color:#ffffff}
+html[data-theme="dark"] .bnb-flow li{background:#2a2110;color:#ffffff}
+html[data-theme="dark"] .cl-word{color:rgba(244,241,230,.78)}
+html[data-theme="dark"] .veil-navlabel{color:#b9c6d6}
+html[data-theme="dark"] .veil-overlay-foot b{color:#aebfd2}
+.cl-word{color:rgba(16,35,59,.66)}
+html[data-theme="dark"] .verdict-card b,html[data-theme="dark"] .verdict-card span{color:#ffffff}
+html[data-theme="dark"] .verdict-seal b,html[data-theme="dark"] .verdict-seal span{color:#1a1402}

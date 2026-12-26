@@ -45,3 +45,5 @@ Theme switch before the Menu cell with readable dark mode, mobile first screen c
 
 ## 26 Dec 2026 Veil Verdict
 Encrypted verdict model and VeilPayInvoice.sol for Zama FHE on BNB Smart Chain testnet chain 97. Auditor ACL expiry log revoke, lender scorecard from verdicts, Packet Passport union gate, tamper fail, proof pack UI with official addresses. Deploy scripts ready for owner testnet wallet signature.
+
+- 2026-12-26 contrast repair IMG_1715: verdict cards solid white navy text light, solid navy white text dark, gold pills dark text, all card surfaces solid, WCAG audit 503 text elements 0 failures light and dark.
