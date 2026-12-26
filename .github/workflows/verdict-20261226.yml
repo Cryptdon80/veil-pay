@@ -1,0 +1,25 @@
+name: VeilPay verdict deploy 20261226
+on:
+  push:
+    paths: ["veilpay-verdict-20261226.zip"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          ZIP: veilpay-verdict-20261226.zip
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/elite
+          unzip -o "$ZIP" -d /tmp/elite; find /tmp/elite -maxdepth 3 -type f | sort
+          SRC=/tmp/elite
+          if [ ! -f "$SRC/index.html" ]; then D=$(find /tmp/elite -mindepth 1 -maxdepth 1 -type d | head -n 1); N=$(find /tmp/elite -mindepth 1 -maxdepth 1 | wc -l); if [ "$N" = "1" ] && [ -n "$D" ]; then SRC="$D"; fi; fi
+          rsync -a --exclude .github --exclude "$ZIP" "$SRC"/ ./
+          grep -RInE 'BNB CHAIN|ZAMA|Build a proof' --include='*.html' --include='*.js' . --exclude-dir=.github | head -n 50 || true
+          rm -f "$ZIP" .github/workflows/verdict-20261226.yml
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A; git diff --cached --quiet || (git commit -m 'Deploy VeilPay verdict 20261226 BreakPoint header BNB proof' && git push)
