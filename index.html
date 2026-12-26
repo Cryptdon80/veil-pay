@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VeilPay. Prove the invoice was paid. Keep the deal private.</title>
-<meta name="description" content="Private invoice payment proof with selective disclosure. Selective disclosure for the BNB Chain Privacy Hackathon confidential finance track, with chain anchoring in the next release.">
+<title>VeilPay. Confidential invoices for BNB Chain.</title>
+<meta name="description" content="VeilPay confidential invoices for BNB Chain. BNB Chain Privacy Hackathon, Zama confidential finance. Confidential invoice settlement on BNB Smart Chain testnet, chain 97.">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="styles.css?v=burgerfix1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 6l12 20L28 6h-6l-6 10L10 6z' fill='%23f0b90b'/%3E%3C/svg%3E"><link rel="stylesheet" href="chainlink.css?v=burgerfix1"><link rel="stylesheet" href="audit-fix.css?v=burgerfix1"><link rel="stylesheet" href="burgerfix.css?v=burgerfix1"><link rel="stylesheet" href="veil-nav.css?v=improve20261225"><link rel="stylesheet" href="plus.css?v=improve20261225"><link rel="stylesheet" href="elite.css?v=optimiser20261226"></head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 6l12 20L28 6h-6l-6 10L10 6z' fill='%23f0b90b'/%3E%3C/svg%3E"><link rel="stylesheet" href="chainlink.css?v=burgerfix1"><link rel="stylesheet" href="audit-fix.css?v=burgerfix1"><link rel="stylesheet" href="burgerfix.css?v=burgerfix1"><link rel="stylesheet" href="veil-nav.css?v=bnb20261226"><link rel="stylesheet" href="plus.css?v=improve20261225"><link rel="stylesheet" href="elite.css?v=optimiser20261226"><link rel="stylesheet" href="verdict.css?v=verdict20261226"></head>
 <body data-nav="veil">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
@@ -22,47 +22,62 @@
   <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
 </svg>
 
-<header class="nav veil-bar">
-  <a class="brand" href="#top" aria-label="VeilPay home">
-    <span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 5l12 21L28 5h-6.4L16 15.4 10.4 5z" fill="#f0b90b"/><path d="M4 5h6.4L16 15.4 13 21z" fill="#2dd4bf" opacity=".85"/></svg></span>
-    <span>Veil<b>Pay</b></span>
-  </a>
-  <nav class="veil-links" aria-label="Main">
-    <a href="#studio"><svg aria-hidden="true"><use href="#i-zap"/></svg>Studio</a>
-    <a href="#audiences"><svg aria-hidden="true"><use href="#i-scale"/></svg>Audiences</a>
-    <a href="#verify"><svg aria-hidden="true"><use href="#i-shield"/></svg>Verify</a>
-    <a href="#desk"><svg aria-hidden="true"><use href="#i-scale"/></svg>Desk</a>
-    <a href="#optimiser"><svg aria-hidden="true"><use href="#i-eyeoff"/></svg>Optimiser</a>
-    <a href="#passport"><svg aria-hidden="true"><use href="#i-file"/></svg>Passport</a>
-    <a href="#proof"><svg aria-hidden="true"><use href="#i-check"/></svg>Proof</a>
-    <a href="#roadmap"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Roadmap</a>
-  </nav>
-  <a class="veil-cta" href="#studio">Build a proof<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-  <button id="themeBtn" class="theme-btn" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
-  <button id="menuBtn" class="menu-btn veil-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
-    <span class="lines" aria-hidden="true"><span></span><span></span><span></span></span>Menu
-  </button>
+<header class="nav veil-bar breakpoint-bar">
+  <a class="brand" href="#top" aria-label="VeilPay home"><span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 5l12 21L28 5h-6.4L16 15.4 10.4 5z" fill="#f0b90b"/><path d="M4 5h6.4L16 15.4 13 21z" fill="#2dd4bf" opacity=".85"/></svg></span><span>Veil<b>Pay</b></span></a>
+  <span class="veil-spacer" aria-hidden="true"></span>
+  <span class="veil-status"><i aria-hidden="true"></i>BNB testnet</span>
+  <a class="veil-cta-cell" href="#studio"><span>Build a proof</span><span class="veil-arrow" aria-hidden="true">&#8594;</span></a>
+  <button id="themeBtn" class="theme-btn veil-theme-cell" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+  <button id="menuBtn" class="menu-btn veil-menu-cell" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span class="veil-plus" aria-hidden="true"></span>Menu</button>
 </header>
-<nav id="menu" class="menu veil-panel" aria-label="Main" aria-hidden="true">
-  <a href="#studio"><span class="tile"><svg aria-hidden="true"><use href="#i-zap"/></svg></span><span class="txt"><b>Studio</b><small>Commit an invoice, choose who sees what</small></span><span class="go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
-  <a href="#audiences"><span class="tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="txt"><b>Audiences</b><small>Public, lender, counterparty, auditor views</small></span><span class="go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
-  <a href="#verify"><span class="tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="txt"><b>Verify a packet</b><small>Check a proof packet, tampering fails closed</small></span><span class="go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
-  <a href="#desk"><span class="tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="txt"><b>Proof desk</b><small>Optimiser, scorecard, grants, milestones</small></span><span class="go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
-  <a href="#optimiser"><span class="tile"><svg aria-hidden="true"><use href="#i-eyeoff"/></svg></span><span class="txt"><b>Disclosure optimiser</b><small>Audience plus purpose, minimum field set</small></span><span class="go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
-  <a href="#passport"><span class="tile"><svg aria-hidden="true"><use href="#i-file"/></svg></span><span class="txt"><b>Packet Passport</b><small>Four doors, union check, verify flow</small></span><span class="go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
-  <a href="#proof"><span class="tile"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span class="txt"><b>Proof and roadmap</b><small>What runs today, what comes next</small></span><span class="go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
-  <a href="#roadmap"><span class="tile"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="txt"><b>Roadmap</b><small>Chain anchoring and the releases ahead</small></span><span class="go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+<nav id="menu" class="menu veil-panel veil-overlay" aria-label="Main" aria-hidden="true">
+  <div class="veil-segbar">
+    <span class="seg-brand"><span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 5l12 21L28 5h-6.4L16 15.4 10.4 5z" fill="#f0b90b"/><path d="M4 5h6.4L16 15.4 13 21z" fill="#2dd4bf" opacity=".85"/></svg></span><span>Veil<b>Pay</b></span></span>
+    <span class="veil-spacer" aria-hidden="true"></span>
+    <span class="veil-status"><i aria-hidden="true"></i>BNB testnet</span>
+    <a class="veil-cta-cell" href="#studio"><span>Build a proof</span><span class="veil-arrow" aria-hidden="true">&#8594;</span></a>
+    <button class="theme-btn veil-theme-cell" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+    <button id="menuCloseBtn" class="veil-close-cell" type="button" aria-label="Close menu"><span class="veil-x" aria-hidden="true"></span>Close</button>
+  </div>
+  <p class="veil-navlabel">Navigation</p>
+  <div class="veil-bigwords">
+    <a href="#studio">Studio</a>
+    <a href="#audiences">Audiences</a>
+    <a href="#verify">Verify</a>
+    <a href="#desk">Proof desk</a>
+    <a href="#bnb-proof">BNB Proof</a>
+    <a href="#proof">Proof and roadmap</a>
+    <a href="#roadmap">Roadmap</a>
+  </div>
+  <div class="veil-overlay-foot">
+    <div><b>Status</b><p>BNB Smart Chain testnet, chain 97. Commit, disclose and verify in one flow.</p><p>Four audience doors, one sealed packet.</p></div>
+    <div><b>Entry</b><p>BNB Chain Privacy Hackathon.</p><p>Confidential finance, selective disclosure.</p></div>
+    <div><b>Start here</b><a href="#studio"><span aria-hidden="true">&#8599;</span> Studio</a><a href="#passport"><span aria-hidden="true">&#8599;</span> Packet Passport</a><a href="#verdict"><span aria-hidden="true">&#8599;</span> Veil Verdict</a></div>
+  </div>
 </nav>
 
 <main id="top">
   <section class="hero">
     <div class="hero-copy hero-in">
-      <p class="proof-pill"><span class="pulse-dot"></span> Live in your browser. Commit, disclose and verify in one flow.</p>
+      <p class="bnb-kicker">BNB Chain Privacy Hackathon · Zama confidential finance</p>
+      <p class="proof-pill"><span class="pulse-dot"></span> BNB Smart Chain testnet, chain 97. Commit, disclose and verify in one flow.</p>
       <h1>Prove the invoice was <mark>paid</mark>. Keep the deal <mark class="teal">private</mark>.</h1>
+      <p class="bnb-subhead">Confidential invoice settlement on BNB Smart Chain testnet, chain 97, with Zama FHE. Encrypted amounts in, only the verdict opens.</p>
       <p class="lede">Public chains turn every supplier payment into competitor research. VeilPay commits to an invoice first, then discloses only what each audience needs: the public sees a payment happened, a lender sees payment behaviour, an auditor sees the record. Amount, memo and tax ID stay behind the veil unless you lift it.</p>
       <div class="cta-row">
         <a class="btn primary" href="#studio">Try the studio <svg><use href="#i-arrow"/></svg></a>
         <a class="btn ghost" href="#proof">What is real here</a>
+      </div>
+      <ol class="bnb-flow" aria-label="BNB confidential invoice flow">
+        <li><b>1</b><span>Commit on BNB</span></li>
+        <li><b>2</b><span>Encrypt amount</span></li>
+        <li><b>3</b><span>Verdict only revealed</span></li>
+        <li><b>4</b><span>Auditor grant</span></li>
+      </ol>
+      <div class="veil-shortcuts" aria-label="Tool shortcuts">
+        <a class="veil-tile" href="#studio"><svg aria-hidden="true"><use href="#i-lock"/></svg><b>Commit</b></a>
+        <a class="veil-tile" href="#audiences"><svg aria-hidden="true"><use href="#i-eyeoff"/></svg><b>Disclosure</b></a>
+        <a class="veil-tile" href="#verdict"><svg aria-hidden="true"><use href="#i-shield"/></svg><b>Verdict</b></a>
       </div>
       <div class="stat-row">
         <div class="stat tilt-a"><strong>4</strong><span>audience presets, public to auditor</span></div>
@@ -199,6 +214,30 @@
       <p>Tools for the decision before the packet: how much to reveal, how payment behaviour reads to a lender, who gets bounded access, and how a deal releases in milestones. Everything computes from the studio invoice.</p>
     </div>
     <div class="desk-grid">
+      <article class="desk-card bnb-chain-panel reveal" id="bnb-proof">
+        <p class="bnb-kicker">BNB Proof</p>
+        <h3>Zama FHE on BNB Smart Chain testnet, chain 97</h3>
+        <p>VeilPayInvoice computes paid in full, paid on time and amount band on encrypted amounts. The Zama relayer carries encrypted inputs and public decryption, KMS signatures verify the reveal on chain, and settlement uses the official ERC-7984 cUSDCMock confidential token.</p>
+        <ol class="bnb-flow bnb-flow-panel" aria-label="BNB proof flow">
+          <li><b>1</b><span>Commit on BNB</span></li>
+          <li><b>2</b><span>Encrypt amount</span></li>
+          <li><b>3</b><span>Verdict only revealed</span></li>
+          <li><b>4</b><span>Auditor grant</span></li>
+        </ol>
+        <ul class="bnb-links">
+          <li><span>Chain</span><a href="https://testnet.bscscan.com" target="_blank" rel="noopener">BNB Smart Chain testnet explorer, chain 97</a></li>
+          <li><span>Relayer</span><a href="https://relayer.testnet.zama.org" target="_blank" rel="noopener">relayer.testnet.zama.org</a></li>
+          <li><span>KMSVerifier</span><a href="https://testnet.bscscan.com/address/0x1F7CAD0c05fDED5F988683AdfDB4F242b310cdcB" target="_blank" rel="noopener">0x1F7C...cdcB</a></li>
+          <li><span>ACL</span><a href="https://testnet.bscscan.com/address/0x9Adac873Ae2f737AF011f0778305Cff0B220ac36" target="_blank" rel="noopener">0x9Ada...ac36</a></li>
+          <li><span>FHEVMExecutor</span><a href="https://testnet.bscscan.com/address/0x24f6bBCd97E2FE90E43cb9C32B89A9828d8Ece08" target="_blank" rel="noopener">0x24f6...ce08</a></li>
+          <li><span>InputVerifier</span><a href="https://testnet.bscscan.com/address/0xDd378841F0125656b97818d9d371e1027Df4c424" target="_blank" rel="noopener">0xDd37...c424</a></li>
+          <li><span>Token registry</span><a href="https://testnet.bscscan.com/address/0x84c5B9669b1BA109D31096c64AFEF1473Ac4Db43" target="_blank" rel="noopener">0x84c5...b43</a></li>
+          <li><span>cUSDCMock ERC-7984</span><a href="https://testnet.bscscan.com/address/0xbD875FBC6048461f703691793049Da082CeF9e78" target="_blank" rel="noopener">0xbD87...9e78</a></li>
+          <li><span>Free tBNB</span><a href="https://www.bnbchain.org/en/testnet-faucet" target="_blank" rel="noopener">BNB Chain testnet faucet</a></li>
+        </ul>
+        <p class="desk-note">Proof and roadmap: disclosure, packets, optimiser and verdict logic run in this build. VeilPayInvoice deployment on chain 97 publishes its contract address and every transaction hash in this panel and the proof pack.</p>
+      </article>
+      
       <article class="desk-card reveal"><h3><svg><use href="#i-eyeoff"/></svg> Disclosure optimiser</h3>
         <p>Set a privacy target and the fields that must show. The desk picks the tightest veil that still covers the need.</p>
         <label>Privacy target <b id="optTargetOut">70</b>/100<input id="optTarget" type="range" min="0" max="100" value="70"></label>
@@ -333,14 +372,26 @@
     </div>
   </section>
 
+  <section id="verdict" class="section">
+    <div class="sec-head reveal"><p class="kicker">The Veil Verdict</p><h2>Encrypted amounts in. Only the verdict opens.</h2>
+    <p>VeilPay encrypts the invoice amount and the payment amount. The contract computes paid in full, paid on time and amount band directly on ciphertext with Zama FHE on BNB Smart Chain testnet. The deal never opens.</p></div>
+    <div class="verdict-grid">
+      <article class="verdict-card reveal"><h3>Verdict seal</h3><div id="verdictOut"></div><button type="button" id="verdictBtn" class="btn primary small">Recompute verdict</button></article>
+      <article class="verdict-card reveal"><h3>Auditor desk</h3><div id="auditorOut"></div></article>
+      <article class="verdict-card reveal"><h3>Lender scorecard</h3><div id="lenderOut"></div></article>
+      <article class="verdict-card reveal"><h3>Packet Passport safety</h3><div id="tamperOut"><p>Union check prices two doors held by one reader. Tamper test fails closed.</p></div><button type="button" id="tamperVerdictBtn" class="btn gold small">Run tamper and union check</button></article>
+    </div>
+    <article class="verdict-card reveal" style="margin-top:16px"><h3>Proof pack</h3><div id="proofOut"></div></article>
+  </section>
+
   <section id="roadmap" class="section">
     <div class="sec-head reveal">
       <p class="kicker">Roadmap to a real entry</p>
       <h2>From proof desk to confidential finance.</h2>
     </div>
     <ol class="roadmap">
-      <li class="reveal"><b>Pick the partner track with eyes open.</b><span>Zama confidential finance expects FHE on BNB Smart Chain testnet. Hinkal and Privacy Pools expect private payment flows. The disclosure model here maps to all three partner routes.</span></li>
-      <li class="reveal"><b>Upgrade the commitment layer.</b><span>Encrypted amount and balance checks with the chosen track stack, commitment anchored on testnet, verifier contract reading only the packet.</span></li>
+      <li class="reveal"><b>Zama confidential finance track.</b><span>Encrypted verdict on BNB Smart Chain testnet chain 97, ERC-7984 cUSDCMock settlement, KMS verified reveal.</span></li>
+      <li class="reveal"><b>VeilPayInvoice contract.</b><span>Commit, pay, compute verdict and reveal verdict, with every testnet hash published in the proof pack.</span></li>
       <li class="reveal"><b>Bounded auditor keys.</b><span>Time boxed viewing permission per invoice, revocable, with an access log the payer can inspect.</span></li>
       <li class="reveal"><b>Submission pack.</b><span>Codebase, live app, X post and video pitch on HackQuest before 15 Jan 2027, 23:59 UTC. The pack builds on the live app and this proof desk.</span></li>
     </ol>
@@ -351,7 +402,7 @@
   <p>VeilPay build for the BNB Chain Privacy Hackathon, $65,000 base prize pool across nine tracks. Ready for the event window.</p>
 </footer>
 
-<script type="module" src="app.js?v=improve20261225"></script>
-<script src="chainlink.js?v=improve20261225"></script><script src="audit-fix.js?v=burgerfix1" defer></script><script src="menu-close-fix.js?v=burgerfix1" defer></script>
-<script src="veil-nav.js?v=improve20261225"></script><script type="module" src="plus.js?v=improve20261225"></script><script type="module" src="elite.js?v=optimiser20261226"></script></body>
+<script type="module" src="app.js?v=breakpoint20261226"></script>
+<script src="chainlink.js?v=bnb20261226"></script><script src="audit-fix.js?v=burgerfix1" defer></script><script src="menu-close-fix.js?v=burgerfix1" defer></script>
+<script src="veil-nav.js?v=bnb20261226"></script><script type="module" src="plus.js?v=improve20261225"></script><script type="module" src="elite.js?v=optimiser20261226"></script><script type="module" src="verdict.js?v=verdict20261226"></script></body>
 </html>

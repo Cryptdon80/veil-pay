@@ -1,4 +1,6 @@
-# VeilPay
+# VeilPay. Confidential invoices for BNB Chain.
+
+BNB Chain Privacy Hackathon, Zama confidential finance track. Confidential invoice settlement on BNB Smart Chain testnet, chain 97: commit on BNB, encrypt the amount with Zama FHE, reveal only the verdict, grant the auditor bounded access.
 
 Prove the invoice was paid. Keep the deal private.
 

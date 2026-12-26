@@ -1,0 +1,7 @@
+.verdict-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.verdict-card{border:1px solid var(--line,#d8dee9);border-radius:18px;padding:20px;background:var(--card,#fff);color:var(--ink,#101828)}
+.verdict-seal{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.verdict-seal b,.verdict-seal span{border:1px solid #f0b90b;border-radius:999px;padding:6px 12px}
+.mono{font-family:ui-monospace,monospace;word-break:break-all}
+html[data-theme="dark"] .verdict-card{background:#121a2a;color:#f2f5fb;border-color:#2a3852}
+@media (max-width:640px){.verdict-grid{grid-template-columns:1fr}}

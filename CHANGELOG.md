@@ -1,3 +1,6 @@
+## 2026-12-26 BreakPoint header and BNB explicit
+Segmented sticky header copied from BreakPoint mechanism in VeilPay navy gold teal: dark logo cell with gold divider, spacer, BNB testnet status dot cell, gold Build a proof CTA with arrow after text, theme switch, white Menu cell rightmost with plus before Menu. Overlay repeats the same segmented bar with X before Close, big muted word links with no icon tiles, footer status entry start with diagonal arrows. Hero shortcut tiles Commit, Disclosure, Verdict. BNB Chain Privacy Hackathon and Zama confidential finance kicker on first screen, confidential invoice settlement on BNB Smart Chain testnet chain 97 subhead, Commit on BNB flow, BNB Proof menu word and proof desk chain panel with official Zama relayer, KMS and ERC-7984 cUSDCMock explorer links.
+
 ## 2026-12-25 proof desk
 Disclosure optimiser, lender scorecard, bounded access grants, milestone releases, leakage heatmap, receipt card and vault. Shrinking nav and 3D preserved. Proof and roadmap copy refreshed.
 
@@ -39,3 +42,6 @@ Theme switch before the Menu cell with readable dark mode, mobile first screen c
 - Four doors matrix: every field against public, lender, counterparty and auditor with privacy scores.
 - Union check: what one reader learns by holding two or more audience packets, priced in privacy points with named leak risks.
 - BNB privacy proof roadmap on the page, deadline 15 Jan 2027.
+
+## 26 Dec 2026 Veil Verdict
+Encrypted verdict model and VeilPayInvoice.sol for Zama FHE on BNB Smart Chain testnet chain 97. Auditor ACL expiry log revoke, lender scorecard from verdicts, Packet Passport union gate, tamper fail, proof pack UI with official addresses. Deploy scripts ready for owner testnet wallet signature.
